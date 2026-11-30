@@ -1,0 +1,1927 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://micromake.github.io/delta/2/2/">
+      
+      
+        <link rel="prev" href="../../1/1/">
+      
+      
+        <link rel="next" href="../../3/3/">
+      
+      
+        
+          <link rel="alternate" href="https://micromake.github.io" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.png">
+      <meta name="generator" content="zensical-0.0.45">
+    
+    
+      
+        <title>Lower assembly - Micromake Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.fba56155.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+  
+  
+    
+      
+      
+      
+    
+  
+  
+  <style>:root{.md-tag{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-hash%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%209h16M4%2015h16M10%203%208%2021M16%203l-2%2018%22/%3E%3C/svg%3E');}}</style>
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra2.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/customize.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/ziti.css">
+    
+    <script>__md_scope=new URL("/",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0precautions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Micromake Documentation" class="md-header__button md-logo" aria-label="Micromake Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="Micromake Documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Micromake Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lower assembly
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="light-blue"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon-star" viewBox="0 0 24 24"><path d="M18 5h4M20 3v4M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://micromake.github.io" hreflang="zh" class="md-select__link">
+              Chinese
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/micromake/micromake.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Micromake Documentation
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Micromake Documentation" class="md-nav__button md-logo" aria-label="Micromake Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="Micromake Documentation">
+
+    </a>
+    Micromake Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/micromake/micromake.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Micromake Documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DIY Kit
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  DIY Kit
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Venture Delta
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Venture Delta
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0/0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1/1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Frame assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lower assembly
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lower assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0precautions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.Precautions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1lower-decorative-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.Lower decorative piece
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.Lower decorative piece">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2left-side-skirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.Left side skirt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.Left side skirt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3power-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.Power switch
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.Power switch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4right-side-skirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.Right side skirt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.Right side skirt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5middle-skirts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.Middle skirts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.Middle skirts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed Parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6touch-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.Touch screen
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.Touch screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7electrical-fixtures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.Electrical fixtures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.Electrical fixtures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3/3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transmission assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../4/4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Upper assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5/5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Effector assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../6/6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Heated Bed Assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7/7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line connection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0precautions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.Precautions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1lower-decorative-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.Lower decorative piece
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.Lower decorative piece">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2left-side-skirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.Left side skirt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.Left side skirt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3power-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.Power switch
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.Power switch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4right-side-skirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.Right side skirt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.Right side skirt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5middle-skirts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.Middle skirts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.Middle skirts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed Parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6touch-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.Touch screen
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.Touch screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7electrical-fixtures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.Electrical fixtures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.Electrical fixtures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Get started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../0/0/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    DIY Kit
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../0/0/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Venture Delta
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+  <h1 id="__skip">Lower assembly</h1>
+
+<h2 id="0precautions">0.Precautions<a class="headerlink" href="#0precautions" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">warning</p>
+<p>When fastening the printed parts with screws，do not tighten them too much to avoid damaging the printed parts.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">info</p>
+<p>Printed parts throughout this section make use of threaded inserts, these need to be pressed into the printed part with a soldering iron:
+<img alt="image.webp" class="img1" src="../1.webp" /></p>
+</div>
+<h2 id="1lower-decorative-piece">1.Lower decorative piece<a class="headerlink" href="#1lower-decorative-piece" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials">Required materials<a class="headerlink" href="#required-materials" title="Permanent link">&para;</a></h3>
+<p>1.Foot pads * 3
+   <img alt="image.webp" class="img1" src="../jd.webp" /></p>
+<p>2.T-Nut type 20 - M3 * 6
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<p>3.M3*10 cap head screw * 3
+   <img alt="image.webp" class="img1" src="../M5X16.webp" /></p>
+<p>4.M3*10 cap head screw * 6
+   <img alt="image.webp" class="img1" src="../M3X10.webp" /></p>
+<h3 id="printed-parts">Printed parts<a class="headerlink" href="#printed-parts" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy1.stl">Lower skirt foot</a> * 3</p>
+<p><img alt="image.webp" class="img1" src="../dy1.webp" /></p>
+<h3 id="assembly-process">Assembly process<a class="headerlink" href="#assembly-process" title="Permanent link">&para;</a></h3>
+<p>1.Screw the M5*16 cap-head screw through the foot and into the the lower skirt foot.
+   <img alt="image.webp" class="img1" src="../2.webp" /></p>
+<p>2.Screw the M3*10 cap-head screw into the lower skirt foot and fit the t-nut type 20-M3.
+   <img alt="image.webp" class="img1" src="../3.webp" /></p>
+<p>3.Simply screw on the M3*10 cap head screw; no need to tighten it completely.
+   <img alt="image.webp" class="img1" src="../4.webp" /></p>
+<p>4.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../5.webp" /></p>
+<p>5.Pay attention to the position ofthe t-nut, type 20-M3. It should be secured to the profile, but do not overtighten it to avoid damaging the lower skirt foot part.
+   <img alt="image.webp" class="img1" src="../6.webp" /></p>
+<p>6.The installation methods for the other two groups are the same.
+   <img alt="image.webp" class="img1" src="../7.webp" /></p>
+<h2 id="2left-side-skirt">2.Left side skirt<a class="headerlink" href="#2left-side-skirt" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_1">Required materials<a class="headerlink" href="#required-materials_1" title="Permanent link">&para;</a></h3>
+<p>1.M3*8 countersunk screws * 6
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>2.Heat inserts * 3
+   <img alt="image.webp" class="img1" src="../tlm.webp" /></p>
+<p>3.T-Nut type 20 - M3 * 6
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<h3 id="printed-parts_1">Printed parts<a class="headerlink" href="#printed-parts_1" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy2.stl">Left side skirt</a>  * 3</p>
+<p><img alt="image.webp" class="img1" src="../dy2.webp" /></p>
+<h3 id="assembly-process_1">Assembly process<a class="headerlink" href="#assembly-process_1" title="Permanent link">&para;</a></h3>
+<p>1.Use a soldering iron to press the heat inserts into the printed part on the left skirt.
+   <img alt="image.webp" class="img1" src="../8.webp" /></p>
+<p>2.Pass the M3*8 countersunk screw through the printed part on the left skirt and fit the t-nut, type 20-M3.
+   <img alt="image.webp" class="img1" src="../9.webp" /></p>
+<p>3.Simply screw in the M3*8 countersunk screws into the t-nuts, no need to tighten them completely.
+   <img alt="image.webp" class="img1" src="../10.webp" /></p>
+<p>4.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../11.webp" /></p>
+<p>5.The installation methods for the other two groups are the same.
+   <img alt="image.webp" class="img1" src="../12.webp" /></p>
+<h2 id="3power-switch">3.Power switch<a class="headerlink" href="#3power-switch" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_2">Required materials<a class="headerlink" href="#required-materials_2" title="Permanent link">&para;</a></h3>
+<p>1.Power switch * 1
+   <img alt="image.webp" class="img1" src="../kg.webp" /></p>
+<p>2.M3*8 ountersunk screws * 2
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>3.Heat Insert * 1
+   <img alt="image.webp" class="img1" src="../tlm.webp" /></p>
+<p>4.T-Nut type 20 - M3 * 2
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<h3 id="printed-parts_2">Printed parts<a class="headerlink" href="#printed-parts_2" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy3.stl">Right Skirt Switch</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy3.webp" /></p>
+<h3 id="assembly-process_2">Assembly process<a class="headerlink" href="#assembly-process_2" title="Permanent link">&para;</a></h3>
+<p>1.Use a soldering iron to press the heat insert into the right skirt switch printed part.
+   <img alt="image.webp" class="img1" src="../13.webp" /></p>
+<p>2.Install the Power Switch into the right skirt switch printed part.
+   <img alt="image.webp" class="img1" src="../14.webp" /></p>
+<p>3.Pass the M3*8 countersunk screw through the the right skirt switch printed part and fit the t-nut, type 20 - M3.
+   <img alt="image.webp" class="img1" src="../15.webp" /></p>
+<p>4.Simply screw in the M3*8 countersunk screws into the t-nut, no need to tighten them completely.
+   <img alt="image.webp" class="img1" src="../16.webp" /></p>
+<p>5.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../17.webp" /></p>
+<h2 id="4right-side-skirt">4.Right side skirt<a class="headerlink" href="#4right-side-skirt" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_3">Required materials<a class="headerlink" href="#required-materials_3" title="Permanent link">&para;</a></h3>
+<p>1.M3*8 countersunk screws * 4
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>2.Heat inserts * 2
+   <img alt="image.webp" class="img1" src="../tlm.webp" /></p>
+<p>3.T-Nut type 20 - M3 * 4
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<h3 id="printed-parts_3">Printed parts<a class="headerlink" href="#printed-parts_3" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy4.stl">Right side skirt</a> * 2</p>
+<p><img alt="image.webp" class="img1" src="../dy4.webp" /></p>
+<h3 id="assembly-process_3">Assembly process<a class="headerlink" href="#assembly-process_3" title="Permanent link">&para;</a></h3>
+<p>1.Use a soldering iron to press the heat insert into the right skirt printed part.
+   <img alt="image.webp" class="img1" src="../18.webp" /></p>
+<p>2.Pass the M3*8 countersunk screwthrough the right skirt printed part and fit the t-nut, type 20 - M3.
+   <img alt="image.webp" class="img1" src="../19.webp" /></p>
+<p>3.Simply screw in the M3*8 countersunk screws into the t-nut, no need to tighten them completely.
+      <img alt="image.webp" class="img1" src="../20.webp" /></p>
+<p>4.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../21.webp" /></p>
+<p>5.The installation method is the same for the other set.
+   <img alt="image.webp" class="img1" src="../22.webp" /></p>
+<h2 id="5middle-skirts">5.Middle skirts<a class="headerlink" href="#5middle-skirts" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_4">Required materials<a class="headerlink" href="#required-materials_4" title="Permanent link">&para;</a></h3>
+<p>1.M3*8 countersunk screws * 4
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>2.Heat inserts * 4
+   <img alt="image.webp" class="img1" src="../tlm.webp" /></p>
+<p>3.T-Nut type 20 - M3 * 4
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<h3 id="printed-parts_4">Printed Parts<a class="headerlink" href="#printed-parts_4" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy5.stl">Middle skirt</a> * 2</p>
+<p><img alt="image.webp" class="img1" src="../dy5.webp" /></p>
+<h3 id="assembly-process_4">Assembly process<a class="headerlink" href="#assembly-process_4" title="Permanent link">&para;</a></h3>
+<p>1.Use a soldering iron to press the heat insert into the Middle skirt Printed Part.
+   <img alt="image.webp" class="img1" src="../23.webp" /></p>
+<p>2.Pass the M3*8 countersunk screw through the middle skirt printed part, and fit the t-nut, type 20 - M3.
+   <img alt="image.webp" class="img1" src="../24.webp" /></p>
+<p>3.Simply screw in the M3*8 countersunk screws into the t-nut, no need to tighten them completely.
+      <img alt="image.webp" class="img1" src="../25.webp" /></p>
+<p>4.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../26.webp" /></p>
+<p>5.The installation method is the same for the other set.
+   <img alt="image.webp" class="img1" src="../27.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">Note the location of the switch</p>
+<p><img alt="image.webp" class="img1" src="../28.webp" /></p>
+</div>
+<h2 id="6touch-screen">6.Touch screen<a class="headerlink" href="#6touch-screen" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_5">Required materials<a class="headerlink" href="#required-materials_5" title="Permanent link">&para;</a></h3>
+<p>1.Touchscreen * 1
+   <img alt="image.webp" class="img1" src="../cmp.webp" /></p>
+<p>2.M3*8 countersunk screws * 2
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>3.Heat inserts * 2
+   <img alt="image.webp" class="img1" src="../tlm.webp" /></p>
+<p>4.T-Nut type 20 - M3 * 2
+   <img alt="image.webp" class="img1" src="../20M3.webp" /></p>
+<h3 id="printed-parts_5">Printed parts<a class="headerlink" href="#printed-parts_5" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy6.stl">Screen mounting bracket</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy6.webp" /></p>
+<p>2.<a href="../dy7.stl">Screen front bezel</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy7.webp" /></p>
+<h3 id="assembly-process_5">Assembly process<a class="headerlink" href="#assembly-process_5" title="Permanent link">&para;</a></h3>
+<p>1.Use a soldering iron to press the heat insert into the screen mounting bracket.
+   <img alt="image.webp" class="img1" src="../29.webp" /></p>
+<p>2.Pass the M3*8 countersunk screw through the screen mounting bracket and fit the t-nut, type 20 - M3.
+   <img alt="image.webp" class="img1" src="../30.webp" /></p>
+<p>3.Simply screw in the M3*8 countersunk screws into the t-nut, no need to tighten them completely.
+   <img alt="image.webp" class="img1" src="../31.webp" /></p>
+<p>4.Install the touchscreen into the screen mounting bracket as shown in the figure.
+   <img alt="image.webp" class="img1" src="../32.webp" /></p>
+<p>5.Press the Screen Front Bezel onto the screen, being careful not to use too much force to avoid damaging the screen. 
+   <img alt="image.webp" class="img1" src="../33.webp" /></p>
+<p>6.When correctly inserted，the front bezel of the screenshould engage with the clips on the screen mounting bracket.
+   <img alt="image.webp" class="img1" src="../34.webp" /></p>
+<p>7.Secure to the short aluminum profile.
+   <img alt="image.webp" class="img1" src="../35.webp" /></p>
+<h2 id="7electrical-fixtures">7.Electrical fixtures<a class="headerlink" href="#7electrical-fixtures" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_6">Required materials<a class="headerlink" href="#required-materials_6" title="Permanent link">&para;</a></h3>
+<p>1.Bottom fixing plate * 1
+   <img alt="image.webp" class="img1" src="../36.webp" /></p>
+<p>2.Solid State Relay * 1
+   <img alt="image.webp" class="img1" src="../jdq.webp" /></p>
+<p>3.Switching power supply * 1
+   <img alt="image.webp" class="img1" src="../dy.webp" /></p>
+<p>4.M3*8 countersunk screws * 12
+   <img alt="image.webp" class="img1" src="../M3X8.webp" /></p>
+<p>5.M3*10 cap head screws * 2
+   <img alt="image.webp" class="img1" src="../M3X10.webp" /></p>
+<p>6.M4*10 cap head screws * 4
+   <img alt="image.webp" class="img1" src="../M4X10.webp" /></p>
+<p>7.M3 self-locking nuts * 2
+   <img alt="image.webp" class="img1" src="../zslm.webp" /></p>
+<h3 id="assembly-process_6">Assembly process<a class="headerlink" href="#assembly-process_6" title="Permanent link">&para;</a></h3>
+<p>1.Place the switching power supply on the bottom mounting plate, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../37.webp" />
+   <img alt="image.webp" class="img1" src="../38.webp" /></p>
+<p>2.Turn over and secure the the switching power supply with four M4*10 cap head screws, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../39.webp" /></p>
+<p>3.Place the solid-state relay onto the bottom mounting plate, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../40.webp" /></p>
+<p>4.Note the markings on the solid-state relay, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../41.webp" /></p>
+<p>5.Use two M3*10 cap-head screws to pass through the screw holes on the solid-state relay.
+   <img alt="image.webp" class="img1" src="../42.webp" /></p>
+<p>6.Turn over and secure with two M3 self-locking nuts.
+   <img alt="image.webp" class="img1" src="../43.webp" /></p>
+<p>7.Secure to the bottom using twelve M3*8 countersunk screws.
+   <img alt="image.webp" class="img1" src="../44.webp" /></p>
+<p>8.After completion, turn the printer over. Note that the touchscreen should be facing forward, and the power switch and the solid-state relay should be on the front right side.
+   <img alt="image.webp" class="img1" src="../45.webp" /></p>
+<details class="- note">
+<summary>Reserved for expansion</summary>
+<p>The four pre-drilled holes at the bottom, designated for expansion, allow for the installation of a second high-voltage power supply. </p>
+<p>These holes are compatible with both MW and MORNSUN screw holes, and the installation method is the same.</p>
+<p><img alt="image.webp" class="img1" src="../46.webp" /></p>
+</details>
+<p><img alt="image.webp" class="img1" src="../47.webp" /></p>
+<details class="- question">
+<summary>FAQ</summary>
+<p><strong>Q: Is the skirt compatible with Voron?</strong></p>
+<p><strong>A:</strong> Yes, skirt prints are compatible with Voron 3D printers and can also be installed on other Voron-style open-source 3D printers.</p>
+<p><strong>Q: Can the touch screen be installed on the Voron?</strong></p>
+<p><strong>A:</strong> Yes, the touch screen is compatible with Voron 3D printers and can also be installed to any other 3D printer that uses 20 aluminum profiles.</p>
+<p><strong>Q:  Will shaking during printing under the frame affect the printing accuracy?</strong></p>
+<p><strong>A:</strong> No, the rigid skeleton is load-bearing, flexible, easy to replace parts as function and mounting surface. In the high-speed, high-temperature, high-acceleration scenario, stability, accuracy, maintainability is comprehensively superior. To avoid long-term stress creep, high-temperature softening of the printed part can to lead to frame instability, flatness deterioration, metal frame high-strength connection to ensure high temperature, vibration almost never loosened. The printed part can be shock absorption, noise reduction, no resonance, to avoid the problems of high-frequency vibrous, lamination, corner drawing caused by direct hard contact of metal. At the same time, the printed parts have a high degree of freedom, can be expanded and modified, and all printed parts can be printed by the machine itself. Once setup, it might be good to print all printed parts, so you have spares incase things wear and you don't have another printer. </p>
+</details>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../1/1/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Frame assembly">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Frame assembly
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../3/3/" class="md-footer__link md-footer__link--next" aria-label="Next: Transmission assembly">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Transmission assembly
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Micromake
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/micromake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":{"json":[".s2"]},"base":"../../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.sections","navigation.top","search.highlight"],"search":"../../../assets/javascripts/workers/search.e2d2d235.min.js","tags":{"default":"default"},"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.6e5f0216.min.js"></script>
+      
+    
+  </body>
+</html>

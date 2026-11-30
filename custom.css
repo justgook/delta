@@ -1,0 +1,69 @@
+:root {
+    color-scheme: dark;
+    --bg: #121114;
+    --surface: #19181c;
+    --surface-raised: #242227;
+    --border: #343137;
+    --border-strong: #51494e;
+    --text: #f6f1f2;
+    --prose-text: #ddd4d7;
+    --muted: #aea4aa;
+    --faint: #9b9098;
+    --accent: #ff5638;
+    --accent-ink: #200b05;
+    --secondary: #ff936c;
+    --danger: #ff8d68;
+    --content-width: 800px;
+}
+
+.delta-bom fieldset,
+.delta-preview-status {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.delta-bom legend {
+    padding-inline: .4rem;
+    font-weight: 650;
+}
+
+.delta-bom fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .5rem;
+}
+
+.delta-bom label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+}
+
+.delta-bom input {
+    accent-color: var(--accent);
+}
+
+.delta-preview-status {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding-block: 2rem;
+    text-align: center;
+}
+
+.delta-preview-status svg {
+    color: var(--accent);
+    margin-bottom: .5rem;
+}
+
+.delta-preview-status p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.delta-model-groups code {
+    white-space: nowrap;
+}

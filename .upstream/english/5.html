@@ -1,0 +1,1951 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://micromake.github.io/delta/5/5/">
+      
+      
+        <link rel="prev" href="../../4/4/">
+      
+      
+        <link rel="next" href="../../6/6/">
+      
+      
+        
+          <link rel="alternate" href="https://micromake.github.io" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.png">
+      <meta name="generator" content="zensical-0.0.45">
+    
+    
+      
+        <title>Effector assembly - Micromake Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.fba56155.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+  
+  
+    
+      
+      
+      
+    
+  
+  
+  <style>:root{.md-tag{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-hash%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%209h16M4%2015h16M10%203%208%2021M16%203l-2%2018%22/%3E%3C/svg%3E');}}</style>
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra2.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/customize.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/ziti.css">
+    
+    <script>__md_scope=new URL("/",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0precautions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Micromake Documentation" class="md-header__button md-logo" aria-label="Micromake Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="Micromake Documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Micromake Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Effector assembly
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="light-blue"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon-star" viewBox="0 0 24 24"><path d="M18 5h4M20 3v4M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://micromake.github.io" hreflang="zh" class="md-select__link">
+              Chinese
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/micromake/micromake.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Micromake Documentation
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Micromake Documentation" class="md-nav__button md-logo" aria-label="Micromake Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="Micromake Documentation">
+
+    </a>
+    Micromake Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/micromake/micromake.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Micromake Documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DIY Kit
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  DIY Kit
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Venture Delta
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Venture Delta
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0/0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1/1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Frame assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2/2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lower assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3/3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transmission assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../4/4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Upper assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Effector assembly
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Effector assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0precautions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.Precautions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1hot-end-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.Hot-end assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.Hot-end assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2extruder-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.Extruder Assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.Extruder Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3duct-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.Duct assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.Duct assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4cable-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.Cable arrangement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.Cable arrangement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5connecting-rod-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.Connecting rod assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.Connecting rod assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assembly process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connecting-rod-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connecting rod parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6pipeline-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.Pipeline connection
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.Pipeline connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../6/6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Heated Bed Assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../7/7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line connection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0precautions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.Precautions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1hot-end-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.Hot-end assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.Hot-end assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2extruder-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.Extruder Assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.Extruder Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3duct-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.Duct assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.Duct assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4cable-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.Cable arrangement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.Cable arrangement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5connecting-rod-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.Connecting rod assembly
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.Connecting rod assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assembly process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connecting-rod-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connecting rod parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6pipeline-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.Pipeline connection
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.Pipeline connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-materials_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Required materials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printed-parts_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Printed parts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembly-process_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assembly process
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Get started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../0/0/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    DIY Kit
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../0/0/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Venture Delta
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+  <h1 id="__skip">Effector assembly</h1>
+
+<h2 id="0precautions">0.Precautions<a class="headerlink" href="#0precautions" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">warning</p>
+<p>When fastening the printed parts with screws, do not tighten them too much to avoid damaging the printed parts.</p>
+<p>Screws that need to be coated with threadlocker(Voron recommend Blue thread locke), will show in <strong><span style="color:#295FCC">Blue</span></strong>：
+<img alt="image.webp" class="img1" src="../ls1.webp" /></p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">info</p>
+<p>Printed parts throughout this section make use of threaded inserts, these need to be pressed into the printed part with a soldering iron:
+<img alt="image.webp" class="img1" src="../qrlm.webp" /></p>
+</div>
+<details class="tip" open="open">
+<summary>tip</summary>
+<p>When securing the self-locking nut, it is recommended to use a wrench for assistance:
+<img alt="image.webp" class="img1" src="../bs.webp" />
+For unthreaded printed parts, using a power tool will make installation easier:
+<img alt="image.webp" class="img1" src="../ddgj.webp" /></p>
+</details>
+<h2 id="1hot-end-assembly">1.Hot-end assembly<a class="headerlink" href="#1hot-end-assembly" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials">Required materials<a class="headerlink" href="#required-materials" title="Permanent link">&para;</a></h3>
+<p>1.Metal hanging platform (Effector) * 1
+   <img alt="image.webp" class="img1" src="../dt.webp" /></p>
+<p>2.Metal ball joint connector * 3
+   <img alt="image.webp" class="img1" src="../ljj.webp" /></p>
+<p>3.Printhead assembly * 1
+   <img alt="image.webp" class="img1" src="../dyt.webp" /></p>
+<p>4.PTFE tubing * 1
+   <img alt="image.webp" class="img1" src="../sfg.webp" /></p>
+<p>5.M2.5*6 cap head screws * 4
+   <img alt="image.webp" class="img1" src="../M2.5X6.webp" /></p>
+<p>6.M3*10 cap head screws * 6
+   <img alt="image.webp" class="img1" src="../M3X10.webp" /></p>
+<p>7.Self-locking nuts * 6
+   <img alt="image.webp" class="img1" src="../zslm.webp" /></p>
+<h3 id="assembly-process">Assembly process<a class="headerlink" href="#assembly-process" title="Permanent link">&para;</a></h3>
+<p>1.Insert two M3*10 cap-head screws into the metal ball joint connector, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../1.webp" /></p>
+<p>2.Apply thread-locking adhesive to the M3*10 cap-head screws. Insert them into the metal mounting bracket, and tighten using two self-locking nuts.
+   <img alt="image.webp" class="img1" src="../ls.webp" />
+   <img alt="image.webp" class="img1" src="../2.webp" /></p>
+<p>3.Please ensure it is tightened securely. A wrench can be used for additional tightening.
+   <img alt="image.webp" class="img1" src="../3.webp" />
+   <img alt="image.webp" class="img1" src="../4.webp" /></p>
+<p>4.The installation methods for the other two groups are the same.
+   <img alt="image.webp" class="img1" src="../5.webp" /></p>
+<p>5.Apply thread-locking adhesive to the four M2.5*6 cap-head screws.
+   <img alt="image.webp" class="img1" src="../ls1.webp" /></p>
+<p>6.Cut a <strong>14MM</strong> section of PTFE tubing.
+   <img alt="image.webp" class="img1" src="../6.webp" /></p>
+<p>7.Using the short tube as a positioning reference, connect the printhead assembly to the metal platform as shown in the figure.
+   <img alt="image.webp" class="img1" src="../7.webp" /></p>
+<p>8.Secure the printhead assembly to the metal mounting platen (Effector) using four M2.5*6 cap-head screws, tightening them securely.
+   <img alt="image.webp" class="img1" src="../8.webp" /></p>
+<p>9.Pass the printhead assembly wires through the metal hanger (Effector), as shown in the diagram.
+   <img alt="image.webp" class="img1" src="../9.webp" /></p>
+<h2 id="2extruder-assembly">2.Extruder Assembly<a class="headerlink" href="#2extruder-assembly" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_1">Required materials<a class="headerlink" href="#required-materials_1" title="Permanent link">&para;</a></h3>
+<p>1.Extruder back plate * 1
+   <img alt="jsbb.webp" class="img1" src="../jsbb.webp" /></p>
+<p>2.Extruder motor * 1
+   <img alt="image.webp" class="img1" src="../jcjdj.webp" /></p>
+<p>3.POM Gear * 1
+   <img alt="image.webp" class="img1" src="../pom.webp" /></p>
+<p>4.Long extruder shaft * 1
+   <img alt="image.webp" class="img1" src="../cgz.webp" /></p>
+<p>5.Short extruder shaft * 1
+   <img alt="image.webp" class="img1" src="../dgz.webp" /></p>
+<p>6.Main filament gear * 1
+   <img alt="image.webp" class="img1" src="../tbl.webp" /></p>
+<p>7.Grub screw * 1
+   <img alt="image.webp" class="img1" src="../ds.webp" /></p>
+<p>8.Idler filament gear * 1
+   <img alt="image.webp" class="img1" src="../dl.webp" /></p>
+<p>9.Spring * 1
+    <img alt="image.webp" class="img1" src="../th.webp" /></p>
+<p>10.Gasket * 1
+    <img alt="image.webp" class="img1" src="../dp.webp" /></p>
+<p>11.Tension Thumb screw * 1
+    <img alt="image.webp" class="img1" src="../snlm.webp" /></p>
+<p>12.MR85 bearings * 2
+    <img alt="image.webp" class="img1" src="../mr85.webp" /></p>
+<p>13.Needle bearings * 2
+    <img alt="image.webp" class="img1" src="../gzzc.webp" /></p>
+<p>14.Nylon isolation columns * 4
+    <img alt="image.webp" class="img1" src="../glz.webp" /></p>
+<p>15.Self-locking nuts * 6
+    <img alt="image.webp" class="img1" src="../zs.webp" /></p>
+<p>16.Heat inserts * 1
+   <img alt="image.webp" class="img1" src="../gh.webp" /></p>
+<p>17.M3*14 cap Head Screws * 2
+    <img alt="image.webp" class="img1" src="../m3x14.webp" /></p>
+<p>18.M3*20 cap Head Screws * 2
+    <img alt="image.webp" class="img1" src="../m3x20.webp" /></p>
+<p>19.M3*35 round head screws * 2
+    <img alt="image.webp" class="img1" src="../m3x35.webp" /></p>
+<h3 id="printed-parts">Printed parts<a class="headerlink" href="#printed-parts" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy1.stl">Extruder body</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy1.webp" /></p>
+<p>2.<a href="../dy2.stl">Extruder idler</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy2.webp" /></p>
+<p>3.<a href="../dy3.stl">CPAP pipe mount</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy3.webp" /></p>
+<h3 id="assembly-process_1">Assembly process<a class="headerlink" href="#assembly-process_1" title="Permanent link">&para;</a></h3>
+<p>1.Press the MR85 bearing into the extruder back plate, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../10.webp" />
+   <img alt="image.webp" class="img1" src="../11.webp" /></p>
+<p>2.Insert the main filament gear onto the POM gear shaft, paying attention to the direction of the main filament gear's opening, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../12.webp" />
+   <img alt="image.webp" class="img1" src="../13.webp" /></p>
+<p>3.After applying threadlocker to the grub screw, tighten it, the set screw should be touching the flat side of the POM gear shaft, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../14.webp" />
+   <img alt="image.webp" class="img1" src="../15.webp" />
+   <img alt="image.webp" class="img1" src="../16.webp" /></p>
+<p>4.Insert the MR85 bearing onto the POM gear shaft, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../17.webp" /></p>
+<p>5.Use a soldering iron to press the heat insert into the extruder body, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../18.webp" />
+   <img alt="image.webp" class="img1" src="../19.webp" /></p>
+<p>6.Connect the POM gear to the extruder body. The MR85 bearing should be secured in the slot of the extruder body, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../20.webp" />
+   <img alt="image.webp" class="img1" src="../21.webp" /></p>
+<p>7.Connect the POM gear to the extruder back plate, the POM gear should be inserted into the MR85 bearing of the extruder back plate, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../22.webp" />
+   <img alt="image.webp" class="img1" src="../23.webp" /></p>
+<p>8.Insert two nylon spacer posts into the two holes below the extruder back plate and the extruder body. Pass two M3 *20 cap-head screws through them and tighten the self-locking nuts, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../24.webp" />
+   <img alt="image.webp" class="img1" src="../25.webp" />
+   <img alt="image.webp" class="img1" src="../26.webp" />
+   <img alt="image.webp" class="img1" src="../27.webp" /></p>
+<p>9.Insert two nylon spacers into the two holes above the extruder back plate and the extruder body. Use two M3 *35 cap-head screws to pass them through and screw them onto the extruder motor. Pass them through the CPAP pipe mount and tighten the self-locking nuts, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../28.webp" />
+   <img alt="image.webp" class="img1" src="../29.webp" />
+   <img alt="image.webp" class="img1" src="../30.webp" />
+   <img alt="image.webp" class="img1" src="../31.webp" />
+   <img alt="image.webp" class="img1" src="../32.webp" />
+   <img alt="image.webp" class="img1" src="../33.webp" /></p>
+<p>10.Put a small amount of lubricant on the 2 needle bearings. Then insert the two needle roller bearings onto the short extruder shaft. Insert them into the Extruder idler gear and press them into the extruder idler part, as shown in the figure. </p>
+<div class="admonition warning">
+<p class="admonition-title">warning</p>
+<p>Note the direction in which the extruder idler gear is pressed in.</p>
+</div>
+<p><img alt="image.webp" class="img1" src="../34.webp" />
+   <img alt="image.webp" class="img1" src="../35.webp" />
+   <img alt="image.webp" class="img1" src="../36.webp" />
+   <img alt="image.webp" class="img1" src="../37.webp" />
+   <img alt="image.webp" class="img1" src="../38.webp" />
+   <img alt="image.webp" class="img1" src="../39.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">info</p>
+<p>It swould be recomended to lubricate the bearings with tiny amount a ptfe grease, as well as where the teeth meet the main filament gear.</p>
+</div>
+<p>11.Connect the long extruder shaft through the extruder body part and the extruder idler part, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../40.webp" />
+   <img alt="image.webp" class="img1" src="../41.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">Pressing the extruder shaft</p>
+<p>If the long extruder shaft is difficult to press in, a power tool can be used to clamp the long extruder shaft to enlarge the hole in the extruder print. </p>
+<p>Do not press it in forcefully to avoid damaging the extruder print.</p>
+</div>
+<p>12.Pass two M3*14 cap head screws through the extruder, and connect it to the metal mounting platform ( effector ) Then tighten two self-locking nuts, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../42.webp" />
+   <img alt="image.webp" class="img1" src="../43.webp" />
+   <img alt="image.webp" class="img1" src="../44.webp" /></p>
+<p>13.Insert the tension thumb screw through the spring and washer, and screw it onto the heat insert  of the extruder body, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../45.webp" />
+   <img alt="image.webp" class="img1" src="../46.webp" />
+   <img alt="image.webp" class="img1" src="../47.webp" />
+   <img alt="image.webp" class="img1" src="../48.webp" /></p>
+<h2 id="3duct-assembly">3.Duct assembly<a class="headerlink" href="#3duct-assembly" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_2">Required materials<a class="headerlink" href="#required-materials_2" title="Permanent link">&para;</a></h3>
+<p>1.M2.5*6 cap head screws * 3
+   <img alt="image.webp" class="img1" src="../M2.5X6.webp" /></p>
+<p>2.M3*10 cap head screws * 3
+   <img alt="image.webp" class="img1" src="../M3X10.webp" /></p>
+<p>3.M3*14 cap head screws * 2
+   <img alt="image.webp" class="img1" src="../m3-14.webp" /></p>
+<h3 id="printed-parts_1">Printed parts<a class="headerlink" href="#printed-parts_1" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy4.stl">Air duct guide</a>  * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy4.webp" /></p>
+<p>2.<a href="../dy5.stl">Duct connector</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy5.webp" /></p>
+<p>3.<a href="../dy6.stl">Air duct fixing column</a> * 2</p>
+<p><img alt="image.webp" class="img1" src="../dy6.webp" /></p>
+<p>4.<a href="../dy7.stl">Air-blocking ring</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy7.webp" /></p>
+<p>5.<a href="../dy8.stl">Air duct</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy8.webp" /></p>
+<p>6.<a href="../dy9.stl">Decorative front</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy9.webp" /></p>
+<p>7.<a href="../dy10.stl">Logo</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy10.webp" /></p>
+<h3 id="assembly-process_2">Assembly process<a class="headerlink" href="#assembly-process_2" title="Permanent link">&para;</a></h3>
+<p>1.Secure the air duct connector to the heatsink and use M3 *10 cap-head screws through the metal mounting bracket for fixation, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../49.webp" />
+   <img alt="image.webp" class="img1" src="../50.webp" />
+   <img alt="image.webp" class="img1" src="../51.webp" /></p>
+<p>2.Press the logo into the decorative front piece, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../52.webp" />
+   <img alt="image.webp" class="img1" src="../53.webp" />
+   <img alt="image.webp" class="img1" src="../54.webp" /></p>
+<p>3.Place the air duct guide below the decorative front and thread it through with two M3 * 14 cap-head screws, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../55.webp" />
+   <img alt="image.webp" class="img1" src="../56.webp" />
+   <img alt="image.webp" class="img1" src="../57.webp" />
+   <img alt="image.webp" class="img1" src="../58.webp" /></p>
+<p>4.Pass the two M3*14 cap-head screws through the metal mounting bracket and connect them to the duct connector, tighten the screws as shown in the picture.
+   <img alt="image.webp" class="img1" src="../59.webp" />
+   <img alt="image.webp" class="img1" src="../60.webp" />
+   <img alt="image.webp" class="img1" src="../61.webp" /></p>
+<p>5.Pass the M3*14 cap-head screw through the metal mounting bracket ( effector ), and connect it to the duct fixing column, tighten the screw as shown in the picture.
+   <img alt="image.webp" class="img1" src="../62.webp" />
+   <img alt="image.webp" class="img1" src="../63.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">Air duct fastener</p>
+<p>Note the orientation of the air duct fixing column; the larger holes are secured with M3*14 cap-head screws.
+   <img alt="image.webp" class="img1" src="../zysx.webp" /></p>
+</div>
+<p>6.Insert the air-blocking ring into the ductwork component and connect it to the ductwork connector, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../64.webp" />
+   <img alt="image.webp" class="img1" src="../65.webp" />
+   <img alt="image.webp" class="img1" src="../66.webp" />
+   <img alt="image.webp" class="img1" src="../67.webp" />
+   <img alt="image.webp" class="img1" src="../68.webp" /></p>
+<p>7.Secure with three M2.5*6 cap-head screws, tightening them as shown in the picture.
+   <img alt="image.webp" class="img1" src="../69.webp" />
+   <img alt="image.webp" class="img1" src="../70.webp" />
+   <img alt="image.webp" class="img1" src="../71.webp" /></p>
+<h2 id="4cable-arrangement">4.Cable arrangement<a class="headerlink" href="#4cable-arrangement" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_3">Required materials<a class="headerlink" href="#required-materials_3" title="Permanent link">&para;</a></h3>
+<p>1.Corrugated pipe * 1
+   <img alt="image.webp" class="img1" src="../bwg.webp" /></p>
+<p>2.Cable ties * 2
+   <img alt="image.webp" class="img1" src="../zd.webp" /></p>
+<h3 id="printed-parts_2">Printed parts<a class="headerlink" href="#printed-parts_2" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy11.stl">Wire threader tool</a> * 1</p>
+<p><img alt="image.webp" class="img1" src="../dy11.webp" /></p>
+<h3 id="assembly-process_3">Assembly process<a class="headerlink" href="#assembly-process_3" title="Permanent link">&para;</a></h3>
+<p>1.Use the wire threader tool to thread the wire into the corrugated pipe starting at the effector, as shown in the picture.
+   <img alt="image.webp" class="img1" src="../72.webp" />
+   <img alt="image.webp" class="img1" src="../73.webp" />
+   <img alt="image.webp" class="img1" src="../74.webp" /></p>
+<p>2.Then secure the corrugated pipe with cable ties to CPAP pipe mount. Trim off any excess of the cable ties, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../75.webp" />
+   <img alt="image.webp" class="img1" src="../76.webp" />
+   <img alt="image.webp" class="img1" src="../77.webp" /></p>
+<h2 id="5connecting-rod-assembly">5.Connecting rod assembly<a class="headerlink" href="#5connecting-rod-assembly" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_4">Required materials<a class="headerlink" href="#required-materials_4" title="Permanent link">&para;</a></h3>
+<p>1.Spoon-shaped connecting rod * 6
+   <img alt="image.webp" class="img1" src="../sxlg.webp" /></p>
+<p>2.Tension springs * 6
+   <img alt="image.webp" class="img1" src="../llth.webp" /></p>
+<h3 id="assembly-process_4">Assembly process<a class="headerlink" href="#assembly-process_4" title="Permanent link">&para;</a></h3>
+<p>1.Apply lubricant to each spoon-shaped connecting rod and its corresponding spoon-shaped hole to ensure smooth movement during operation, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../78.webp" /></p>
+<p>2.Connect the two spoon-shaped rods using two tension springs, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../79.webp" /></p>
+<p>3.Pull the tension spring to engage the two spoon-shaped connecting rods as shown in the diagram.
+   <img alt="image.webp" class="img1" src="../80.webp" />
+   <img alt="image.webp" class="img1" src="../81.webp" /></p>
+<p>4.The other two sets of connections are the same, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../82.webp" /></p>
+<div class="admonition warning">
+<p class="admonition-title">warning</p>
+<p>Please apply grease to the spoon-shaped hole of each spoon-shaped connecting rod. This is the key to ensuring smooth movement. The grease is usually a white paste, and Vaseline can be used as an alternative.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Additional decorative parts</p>
+<p>These are specially designed connecting rod decorative parts. You can print them in different colors according to your preference to change the appearance color of the spoon-shaped connecting rod. Normally 12 pieces are required, but you can also print just a few as embellishments. They can be directly fitted on without disassembling your spoon-shaped connecting rod.</p>
+<h4 id="connecting-rod-parts"><a href="../dy13.stl">Connecting rod parts</a><a class="headerlink" href="#connecting-rod-parts" title="Permanent link">&para;</a></h4>
+<p><img alt="image.webp" class="img1" src="../dy13.webp" /></p>
+</div>
+<h2 id="6pipeline-connection">6.Pipeline connection<a class="headerlink" href="#6pipeline-connection" title="Permanent link">&para;</a></h2>
+<h3 id="required-materials_5">Required materials<a class="headerlink" href="#required-materials_5" title="Permanent link">&para;</a></h3>
+<p>1.PTFE tubing * 1
+   <img alt="image.webp" class="img1" src="../sfg.webp" /></p>
+<h3 id="printed-parts_3">Printed parts<a class="headerlink" href="#printed-parts_3" title="Permanent link">&para;</a></h3>
+<p>1.<a href="../dy12.stl">Pipe clips</a> * 4</p>
+<p><img alt="image.webp" class="img1" src="../dy12.webp" /></p>
+<h3 id="assembly-process_5">Assembly process<a class="headerlink" href="#assembly-process_5" title="Permanent link">&para;</a></h3>
+<p>1.Install the CPAP supply duct onto the duct guide as shown in the figure.
+   <img alt="image.webp" class="img1" src="../83.webp" />
+   <img alt="image.webp" class="img1" src="../84.webp" />
+   <img alt="image.webp" class="img1" src="../85.webp" /></p>
+<p>2.Cut a <strong>20MM</strong> section of PTFE tubing.
+   <img alt="image.webp" class="img1" src="../20MM.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">PTFE tube length</p>
+<p>There is no strict limit to the length of the PTFE tube here, <strong>20MM</strong> or more is also acceptable.</p>
+</div>
+<p>3.Insert the short tube into the extruder printout to prevent the filament from damaging the printed part, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../86.webp" />
+   <img alt="image.webp" class="img1" src="../87.webp" />
+   <img alt="image.webp" class="img1" src="../88.webp" /></p>
+<p>4.Insert the corrugated pipe into the small hole in the base plate connector, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../89.webp" />
+   <img alt="image.webp" class="img1" src="../90.webp" /></p>
+<p>5.Use pipe clips to secure the CPAP supply duct to the corrugated pipe, as shown in the figure.
+   <img alt="image.webp" class="img1" src="../91.webp" />
+   <img alt="image.webp" class="img1" src="../92.webp" /></p>
+<div class="admonition info">
+<p class="admonition-title">Pipe clips</p>
+<p>Generally, three to four pipe clips are sufficient for aesthetic purposes.</p>
+</div>
+<p><img alt="image.webp" class="img1" src="../93.webp" /></p>
+<details class="- question">
+<summary>FAQ</summary>
+<p><strong>Q: Why is the extruder designed this way?</strong></p>
+<p><strong>A:</strong> The use of metal backplate and motor fixed play a certain role in heat dissipation, and the middle is used to isolate the heat, and the extruder adopts integrated printing, removing the original copper nuts and screws, reducing the difficulty of assembly and improving the assembly accuracy (because there is no need for assembly), and thanks to the advantages of 3D printing to make modification and replacement easier.</p>
+<p><strong>Q: Can I use other metal extruders?</strong></p>
+<p><strong>A:</strong> Yes, the hole position uses the standard Sherpa Mini extruder hole position, and you can use the all-metal Sherpa Mini, Sherpa micro, Lgx-lite and other extruders.</p>
+<p><strong>Q: Does Super Volcano work poorly?</strong></p>
+<p><strong>A:</strong> I modified the design of the Super Volcano, changing the brass block to a lighter aluminum material, and the hose used TC4's titanium alloy throat and thickened it to make it stronger, using the standard V6 hose length, reducing the height of the heat sink, the long-term test effect is not very bad, and at the same time, because the nozzle is cheaper, it is more suitable for long-term use.</p>
+<p><strong>Q: Can I replace other heating blocks?</strong></p>
+<p><strong>A:</strong> Yes, with the standard E3DV6 hose, the E3D V6, E3D Volcano and E3D compatible ring heating blocks can be replaced, so that you can choose from a wider variety of nozzles, and you can use CHT nozzles after replacement.</p>
+<p><strong>Q: Can I replace the whole replacement?</strong></p>
+<p><strong>A:</strong> Yes, the mounting holes are compatible with Voron V6 and a large number of Voron-compatible printheads can be used.</p>
+<p><strong>Q: Can the air duct parts be replaced?</strong></p>
+<p><strong>A:</strong> Yes, I used the air guide design challenge hole position of the Youtube NeedItMakeIt, so all the air guide models posted and shared in this competition are compatible.</p>
+<p><strong>Q: Can I install a separate cooling fan?</strong></p>
+<p><strong>A:</strong> Yes, I have reserved holes, you can add an independent hose cooling fan, the original design is already there, but I solved the problem of a single fan, for higher printing speed, I abandoned the throat cooling fan.</p>
+</details>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../4/4/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Upper assembly">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Upper assembly
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../6/6/" class="md-footer__link md-footer__link--next" aria-label="Next: Heated Bed Assembly">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Heated Bed Assembly
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Micromake
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/micromake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":{"json":[".s2"]},"base":"../../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.sections","navigation.top","search.highlight"],"search":"../../../assets/javascripts/workers/search.e2d2d235.min.js","tags":{"default":"default"},"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.6e5f0216.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,36 @@
+name: Deploy wiki
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # The archive includes third-party content; verify redistribution rights first.
+    if: ${{ vars.PUBLISH_WIKI == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build wiki
+        id: wiki
+        uses: justgook/wiki@e8ed00d72e81565436fc899b7cedb261b1711461
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.wiki.outputs.path }}
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
