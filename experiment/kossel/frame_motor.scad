@@ -13,6 +13,7 @@ m3_radius = m3_major/2 + extra_radius;
 m3_wide_radius = m3_major/2 + extra_radius + 0.2;
 
 // NEMA17 stepper motors.
+motor_body_size = 42.2;
 motor_shaft_diameter = 5;
 motor_shaft_length = 35; // From the motor mounting face to the shaft tip.
 motor_offset = 44;
@@ -180,7 +181,7 @@ module nema17(shaft_length = motor_shaft_length) {
   difference() {
     union() {
       translate([0, 0, -motor_length/2]) intersection() {
-        cube([42.2, 42.2, motor_length], center=true);
+        cube([motor_body_size, motor_body_size, motor_length], center=true);
         cylinder(r=25.1, h=motor_length+1, center=true, $fn=60);
       }
       cylinder(r=11, h=4, center=true, $fn=32);
@@ -220,17 +221,33 @@ module bearing_preview() {
     }
 }
 
+// Package-style up arrows on the motor mounting face, just outside the motor body.
+module motor_orientation_marks(motor_axis_z) {
+  depth = 0.8;
+  overlap = 0.05;
+  arrow_x = motor_body_size / 2 + 2.7;
+  arrow_z = motor_axis_z + 11; // Tips align with the upper motor screws.
+  for (side = [-1, 1])
+    translate([side * arrow_x, motor_offset + overlap, arrow_z])
+      rotate([90, 0, 0])
+        linear_extrude(height=depth + overlap)
+          polygon([[-0.9, -4.5], [0.9, -4.5], [0.9, 0.8], [2.4, 0.8],
+                   [0, 4.5], [-2.4, 0.8], [-0.9, 0.8]]);
+}
+
 // Motor corner
-module frame_motor() {
+module frame_motor(height = 40) {
+  motor_axis_z = (motor_body_size - height) / 2; // Motor and bracket bottom faces share a plane.
   shaft_tip = motor_offset + motor_shim_thickness - motor_shaft_length;
   bearing_back = bearing_wall_face - bearing_face_recess - bearing_width;
   assert(shaft_tip > upright_motor_face && shaft_tip <= bearing_back,
          "Adjust motor shim thickness so the shaft passes through the bearing without touching the 3030 upright.");
   difference() {
-    vertex(40);
-    bearing_seat();
+    vertex(height);
+    translate([0, 0, motor_axis_z]) bearing_seat();
+    motor_orientation_marks(motor_axis_z);
 
-    translate([0, motor_offset, 0]) {
+    translate([0, motor_offset, motor_axis_z]) {
       // Motor shaft/pulley cutout.
       rotate([90, 0, 0]) cylinder(r=12, h=20, center=true, $fn=60);
       // NEMA 17 stepper motor mounting screws.
@@ -242,8 +259,8 @@ module frame_motor() {
     }
 
   }
-  %translate([0, motor_offset + motor_shim_thickness, 0]) rotate([90, 0, 0]) nema17();
-  %bearing_preview();
+  %translate([0, motor_offset + motor_shim_thickness, motor_axis_z]) rotate([90, 0, 0]) nema17();
+  %translate([0, 0, motor_axis_z]) bearing_preview();
 }
 
 translate([0, 0, 22.5]) frame_motor();
