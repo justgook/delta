@@ -1,7 +1,9 @@
+BUILD_DIR := build.nosync
+
 WIKI_REPOSITORY ?= https://github.com/justgook/wiki
 WIKI_VERSION ?= e8ed00d72e81565436fc899b7cedb261b1711461
-WIKI_ENGINE ?= .wiki-engine
-WIKI_OUTPUT ?= .wiki-dist
+WIKI_ENGINE ?= $(BUILD_DIR)/wiki-engine
+WIKI_OUTPUT ?= $(BUILD_DIR)/wiki-site
 WIKI_SOURCE ?= $(if $(wildcard _config.md),.,content)
 PORT ?= 8080
 VALIDATE_FLAGS ?=
@@ -10,10 +12,12 @@ WIKI_RUNTIME = $(if $(wildcard app.js),.,$(WIKI_ENGINE))
 .PHONY: build serve validate clean reinstall-engine
 
 build: $(WIKI_RUNTIME)/scripts/serve.mjs
-	@$(WIKI_RUNTIME)/scripts/build.sh "$(WIKI_SOURCE)" "$(WIKI_OUTPUT)"
+	@bash .tools-src/with-wiki-source.sh "$(WIKI_SOURCE)" "$(BUILD_DIR)" "$(WIKI_OUTPUT)" \
+		bash "$(WIKI_RUNTIME)/scripts/build.sh" "$(WIKI_OUTPUT)"
 
 validate: $(WIKI_RUNTIME)/scripts/serve.mjs
-	@node "$(WIKI_RUNTIME)/scripts/validate.mjs" "$(WIKI_SOURCE)" $(VALIDATE_FLAGS)
+	@bash .tools-src/with-wiki-source.sh "$(WIKI_SOURCE)" "$(BUILD_DIR)" "$(WIKI_OUTPUT)" \
+		node "$(WIKI_RUNTIME)/scripts/validate.mjs" $(VALIDATE_FLAGS)
 
 serve: $(WIKI_RUNTIME)/scripts/serve.mjs
 	@command -v bun >/dev/null 2>&1 && exec bun "$(WIKI_RUNTIME)/scripts/serve.mjs" "$(WIKI_SOURCE)" "$(PORT)"; \
@@ -24,7 +28,8 @@ serve: $(WIKI_RUNTIME)/scripts/serve.mjs
 
 $(WIKI_ENGINE)/scripts/serve.mjs:
 	@set -eu; \
-	tmp=$$(mktemp -d "$${TMPDIR:-/tmp}/wiki-engine.XXXXXX"); \
+	mkdir -p "$(BUILD_DIR)" "$(dir $(WIKI_ENGINE))"; \
+	tmp=$$(mktemp -d "$(BUILD_DIR)/engine-install.XXXXXX"); \
 	trap 'rm -rf "$$tmp"' EXIT INT TERM; \
 	archive="$(WIKI_REPOSITORY)/archive/$(WIKI_VERSION).tar.gz"; \
 	echo "Downloading wiki engine $(WIKI_VERSION)..."; \
@@ -42,4 +47,43 @@ reinstall-engine:
 	@$(MAKE) "$(WIKI_ENGINE)/scripts/serve.mjs"
 
 clean:
-	@rm -rf "$(WIKI_OUTPUT)"
+	@rm -rf "$(BUILD_DIR)"
+
+TYPST ?= typst
+MANUAL_OUTPUT := $(BUILD_DIR)/bed-mount-prototype.pdf
+MANUAL_RENDER_DIR := reference/venture-delta/files/heated-bed
+
+.PHONY: manual-prototype
+manual-prototype: $(MANUAL_OUTPUT)
+
+$(MANUAL_OUTPUT): manual/prototype.typ manual/template.typ manual/chapters/bed-mount.typ \
+		manual/assets/bed-mount-leaders.svg $(addprefix $(MANUAL_RENDER_DIR)/,4.webp 5.webp) Makefile
+	@mkdir -p "$(@D)"
+	$(TYPST) compile --root . "$<" "$@"
+
+OPENSCAD ?= openscad
+FRAME_TOOLS := .tools-src
+FRAME_INSTALL := $(BUILD_DIR)/frame-tools
+FRAME_MANIFESTS := $(FRAME_TOOLS)/package.json $(FRAME_TOOLS)/package-lock.json
+FRAME_DEPS := $(FRAME_INSTALL)/node_modules/.installed
+
+.PHONY: doc-assets
+.DELETE_ON_ERROR:
+doc-assets: assets/frame-three.mjs assets/three-LICENSE.txt STL/frame/structural_corner_bracket_x6.stl
+
+STL/frame/structural_corner_bracket_x6.stl: STL/frame/structural_corner_bracket.scad Makefile
+	$(OPENSCAD) --hardwarnings --export-format binstl -o "$@" "$<"
+
+assets/frame-three.mjs: $(FRAME_TOOLS)/frame-three.mjs $(FRAME_MANIFESTS) | $(FRAME_DEPS)
+	@mkdir -p "$(@D)"
+	NODE_PATH="$(FRAME_INSTALL)/node_modules" "$(FRAME_INSTALL)/node_modules/.bin/esbuild" "$<" --bundle --format=esm --minify --outfile="$@"
+
+assets/three-LICENSE.txt: $(FRAME_MANIFESTS) | $(FRAME_DEPS)
+	@mkdir -p "$(@D)"
+	cp "$(FRAME_INSTALL)/node_modules/three/LICENSE" "$@"
+
+$(FRAME_DEPS): $(FRAME_MANIFESTS)
+	@mkdir -p "$(FRAME_INSTALL)"
+	cp $^ "$(FRAME_INSTALL)/"
+	npm ci --prefix "$(FRAME_INSTALL)" --no-audit --no-fund
+	@touch "$@"

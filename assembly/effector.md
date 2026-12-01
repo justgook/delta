@@ -147,15 +147,15 @@ status: reference
 
 ### Printed parts
 
-1.[Extruder body](content/reference/venture-delta/files/effector/dy1.stl) \* 1
+1.[Extruder body](content/STL/effector/extruder_body_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy1.webp)
 
-2.[Extruder idler](content/reference/venture-delta/files/effector/dy2.stl) \* 1
+2.[Extruder idler](content/STL/effector/extruder_idler_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy2.webp)
 
-3.[CPAP pipe mount](content/reference/venture-delta/files/effector/dy3.stl) \* 1
+3.[CPAP pipe mount](content/STL/effector/cpap_pipe_mount_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy3.webp)
 
@@ -256,31 +256,31 @@ status: reference
 
 ### Printed parts
 
-1.[Air duct guide](content/reference/venture-delta/files/effector/dy4.stl) \* 1
+1.[Air duct guide](content/STL/effector/air_duct_guide_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy4.webp)
 
-2.[Duct connector](content/reference/venture-delta/files/effector/dy5.stl) \* 1
+2.[Duct connector](content/STL/effector/duct_connector_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy5.webp)
 
-3.[Air duct fixing column](content/reference/venture-delta/files/effector/dy6.stl) \* 2
+3.[Air duct fixing column](content/STL/effector/air_duct_fixing_column_x2.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/effector/dy6.webp)
 
-4.[Air-blocking ring](content/reference/venture-delta/files/effector/dy7.stl) \* 1
+4.[Air-blocking ring](content/STL/effector/air_blocking_ring_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy7.webp)
 
-5.[Air duct](content/reference/venture-delta/files/effector/dy8.stl) \* 1
+5.[Air duct](content/STL/effector/air_duct_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy8.webp)
 
-6.[Decorative front](content/reference/venture-delta/files/effector/dy9.stl) \* 1
+6.[Decorative front](content/STL/effector/decorative_front_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy9.webp)
 
-7.[Logo](content/reference/venture-delta/files/effector/dy10.stl) \* 1
+7.[Logo](content/STL/effector/%5Ba%5D_logo_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy10.webp)
 
@@ -340,7 +340,7 @@ status: reference
 
 ### Printed parts
 
-1.[Wire threader tool](content/reference/venture-delta/files/effector/dy11.stl) \* 1
+1.[Wire threader tool](content/STL/effector/wire_threader_tool_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/effector/dy11.webp)
 
@@ -389,7 +389,7 @@ status: reference
 >
 > These are specially designed connecting rod decorative parts. You can print them in different colors according to your preference to change the appearance color of the spoon-shaped connecting rod. Normally 12 pieces are required, but you can also print just a few as embellishments. They can be directly fitted on without disassembling your spoon-shaped connecting rod.
 >
-> #### [Connecting rod parts](content/reference/venture-delta/files/effector/dy13.stl)
+> #### [Connecting rod parts](content/STL/effector/%5Ba%5D_connecting_rod_trim_x12.stl)
 >
 > ![image.webp](content/reference/venture-delta/files/effector/dy13.webp)
 
@@ -402,7 +402,7 @@ status: reference
 
 ### Printed parts
 
-1.[Pipe clips](content/reference/venture-delta/files/effector/dy12.stl) \* 4
+1.[Pipe clips](content/STL/effector/pipe_clip_x4.stl) \* 4
 
 ![image.webp](content/reference/venture-delta/files/effector/dy12.webp)
 

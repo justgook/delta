@@ -36,7 +36,7 @@ status: reference
 
 ### Printed parts
 
-1.[Lower skirt foot](content/reference/venture-delta/files/lower/dy1.stl) \* 3
+1.[Lower skirt foot](content/STL/skirts/lower_skirt_foot_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/lower/dy1.webp)
 
@@ -75,7 +75,7 @@ status: reference
 
 ### Printed parts
 
-1.[Left side skirt](content/reference/venture-delta/files/lower/dy2.stl) \* 3
+1.[Left side skirt](content/STL/skirts/left_side_skirt_x6.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/lower/dy2.webp)
 
@@ -114,7 +114,7 @@ status: reference
 
 ### Printed parts
 
-1.[Right Skirt Switch](content/reference/venture-delta/files/lower/dy3.stl) \* 1
+1.[Right Skirt Switch](content/STL/skirts/lower_right_skirt_with_switch_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/lower/dy3.webp)
 
@@ -150,7 +150,7 @@ status: reference
 
 ### Printed parts
 
-1.[Right side skirt](content/reference/venture-delta/files/lower/dy4.stl) \* 2
+1.[Right side skirt](content/STL/skirts/right_side_skirt_x5.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/lower/dy4.webp)
 
@@ -186,7 +186,7 @@ status: reference
 
 ### Printed Parts
 
-1.[Middle skirt](content/reference/venture-delta/files/lower/dy5.stl) \* 2
+1.[Middle skirt](content/STL/skirts/middle_skirt_x6.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/lower/dy5.webp)
 
@@ -229,11 +229,11 @@ status: reference
 
 ### Printed parts
 
-1.[Screen mounting bracket](content/reference/venture-delta/files/lower/dy6.stl) \* 1
+1.[Screen mounting bracket](content/STL/lower/screen_mounting_bracket_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/lower/dy6.webp)
 
-2.[Screen front bezel](content/reference/venture-delta/files/lower/dy7.stl) \* 1
+2.[Screen front bezel](content/STL/lower/screen_front_bezel_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/lower/dy7.webp)
 
@@ -264,7 +264,7 @@ status: reference
 
 ### Required materials
 
-1.Bottom fixing plate \* 1
+1.Bottom fixing plate \* 1 — see [[Reference/Venture Delta/Downloads|original DXF drawing]].
 ![image.webp](content/reference/venture-delta/files/lower/36.webp)
 
 2.Solid State Relay \* 1

@@ -1,3 +1,5 @@
 # Preserve original archive bytes, including whitespace in captured HTML.
 .upstream/** -text -whitespace
 reference/venture-delta/files/** -text
+STL/**/*.stl -text
+STL/**/*.dxf -text

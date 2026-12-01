@@ -86,15 +86,15 @@ status: reference
 
 ### Printed parts
 
-1.[Type-c clip](content/reference/venture-delta/files/line-connection/dy9.stl)
+1.[Type-c clip](content/STL/line-connection/usb_c_clip.stl)
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy9.webp)
 
-2.[2020 profile cover](content/reference/venture-delta/files/line-connection/dy1.stl)
+2.[2020 profile cover](content/STL/line-connection/profile_cable_clip_2020.stl)
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy1.webp)
 
-3.[3030 profile cover](content/reference/venture-delta/files/line-connection/dy2.stl)
+3.[3030 profile cover](content/STL/line-connection/profile_cable_clip_3030.stl)
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy2.webp)
 
@@ -141,11 +141,11 @@ status: reference
 
 ### Printed parts
 
-1.[Upper and lower edges](content/reference/venture-delta/files/line-connection/dy3.stl) \* 6
+1.[Upper and lower edges](content/STL/line-connection/upper_and_lower_edges_x6.stl) \* 6
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy3.webp)
 
-2.[Intermediate flange](content/reference/venture-delta/files/line-connection/dy4.stl) \* 6
+2.[Intermediate flange](content/STL/line-connection/%5Ba%5D_intermediate_flange_x6.stl) \* 6
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy4.webp)
 
@@ -213,7 +213,7 @@ status: reference
 
 ### Printed parts
 
-1.[Fan bracket](content/reference/venture-delta/files/line-connection/dy5.stl) \* 1
+1.[Fan bracket](content/STL/line-connection/fan_bracket_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy5.webp)
 
@@ -231,11 +231,11 @@ status: reference
 
 ### Printed parts
 
-1.[Silencer](content/reference/venture-delta/files/line-connection/dy10.stl) \* 1
+1.[Silencer](content/STL/line-connection/silencer_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy10.webp)
 
-1.[Muffler](content/reference/venture-delta/files/line-connection/dy11.stl) \* 1
+1.[Muffler](content/STL/line-connection/muffler_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy11.webp)
 
@@ -280,15 +280,15 @@ status: reference
 
 ### Printed parts
 
-1.[Cover Plate Connector](content/reference/venture-delta/files/line-connection/dy6.stl) \* 1
+1.[Cover Plate Connector](content/STL/line-connection/cover_plate_connector_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy6.webp)
 
-2.[Cover plate](content/reference/venture-delta/files/line-connection/dy7.stl) \* 3
+2.[Cover plate](content/STL/line-connection/cover_plate_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy7.webp)
 
-3.[Filament holder](content/reference/venture-delta/files/line-connection/dy8.stl) \* 3
+3.[Filament holder](content/STL/line-connection/filament_holder_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy8.webp)
 

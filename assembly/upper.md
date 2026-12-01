@@ -33,7 +33,7 @@ status: reference
 
 ### Printed parts
 
-1.[Limit swtich mount](content/reference/venture-delta/files/upper/dy1.stl) \* 3
+1.[Limit swtich mount](content/STL/upper/limit_switch_mount_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/upper/dy1.webp)
 
@@ -81,7 +81,7 @@ status: reference
 
 ### Printed parts
 
-1.[Upper skirt corner](content/reference/venture-delta/files/upper/dy2.stl) \* 3
+1.[Upper skirt corner](content/STL/skirts/upper_skirt_corner_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/upper/dy2.webp)
 
@@ -120,7 +120,7 @@ status: reference
 
 ### Printed parts
 
-1.[Left side skirt](content/reference/venture-delta/files/upper/dy3.stl) \* 3
+1.[Left side skirt](content/STL/skirts/left_side_skirt_x6.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/upper/dy3.webp)
 
@@ -156,7 +156,7 @@ status: reference
 
 ### Printed parts
 
-1.[Right side skirt](content/reference/venture-delta/files/upper/dy4.stl) \* 3
+1.[Right side skirt](content/STL/skirts/right_side_skirt_x5.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/upper/dy4.webp)
 
@@ -196,7 +196,7 @@ status: reference
 
 ### Printed parts
 
-1.[Middle skirt](content/reference/venture-delta/files/upper/dy5.stl) \* 3
+1.[Middle skirt](content/STL/skirts/middle_skirt_x6.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/upper/dy5.webp)
 
@@ -225,7 +225,7 @@ status: reference
 
 ### Required materials
 
-1.Top fixing plate \* 1
+1.Top fixing plate \* 1 — see [[Reference/Venture Delta/Downloads|original DXF drawing]].
 ![image.webp](content/reference/venture-delta/files/upper/dgb.webp)
 
 2.Spider motherboard \* 1
@@ -257,15 +257,15 @@ status: reference
 
 ### Printed parts
 
-1.[Base plate connector](content/reference/venture-delta/files/upper/dy6.stl) \* 1
+1.[Base plate connector](content/STL/upper/base_plate_connector_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/upper/dy6.webp)
 
-2.[Short isolation columns](content/reference/venture-delta/files/upper/dy7.stl) \* 8
+2.[Short isolation columns](content/STL/upper/short_isolation_column_x8.stl) \* 8
 
 ![image.webp](content/reference/venture-delta/files/upper/dy7.webp)
 
-3.[Long isolation columns](content/reference/venture-delta/files/upper/dy8.stl) \* 2
+3.[Long isolation columns](content/STL/upper/long_isolation_column_x2.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/upper/dy8.webp)
 
@@ -308,7 +308,7 @@ status: reference
 >
 > The fan adapter is installed by default for CPAP fan, if it is accidentally damaged during installation, you can download and print it again.
 >
-> #### [Fan adapter](content/reference/venture-delta/files/upper/dy9.stl)
+> #### [Fan adapter](content/STL/upper/fan_adapter.stl)
 >
 > ![image.webp](content/reference/venture-delta/files/upper/dy9.webp)
 

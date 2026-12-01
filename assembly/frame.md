@@ -5,11 +5,13 @@ summary: Keep the Venture Delta frame geometry and layout; replace the metal cor
 status: in-progress
 ---
 
-## experiment.DELTA frame
+## Raven Delta frame
 
-Keep the Venture Delta frame geometry and assembly layout 1:1. The only planned change is to replace the original metal corner brackets with 3D-printed ones. The printed corners are not yet designed or validated, and the upstream frame chapter did not ship corner STLs.
+Keep the Venture Delta frame geometry and assembly layout 1:1. The only planned change is to replace the original metal corner brackets with 3D-printed ones. The upstream frame chapter did not ship corner STLs. A first printed fit prototype is available on [[Print Files|Print Files]], alongside the Mini Kossel and Doron‑Velta references. Its motor and belt alignment and structural strength are not yet validated.
 
 The metal-corner fastening instructions below are reference only. Verify the printed design’s fit and stiffness and decide how it will be fastened before using it on a running printer.
+
+The 3030 upright cut length is **830 mm**, derived from the original 750 mm clear span plus two 40 mm corners, flush with the upright ends. Open the [[3d-preview|interactive frame preview]] to inspect the uprights and crossbeam rings. The crossbeam lengths are still provisional, and the colored corners are fit prototypes.
 
 ## Original Venture Delta instructions
 

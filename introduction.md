@@ -1,5 +1,5 @@
 ---
-title: experiment.DELTA
+title: Raven Delta
 eyebrow: Delta printer / project notebook
 summary: A personal iteration on the Venture Delta, documented from the first design decisions through the build.
 status: in-progress
@@ -9,7 +9,7 @@ status: in-progress
 
 - [[Design Review|Keep / Drop / Replace]] — decide what carries over before locking the spec.
 - [[Assembly/Frame|Build Guide]] — read the preserved Venture Delta instructions and our printed-corner plan.
-- [[Reference/Venture Delta/Downloads|Original STL and PDF Downloads]] — browse the archived models and wiring diagram.
+- [[Print Files]] — browse the archived models and quantities by assembly.
 - [[BOM|Bill of Materials]] — browse parts by assembly once they're selected.
 - [[3d-preview|3D Preview]] — see how the future full-assembly model will be organized.
 

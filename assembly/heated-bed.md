@@ -34,7 +34,7 @@ status: reference
 
 ### Printed parts
 
-1.[Heated bed mount](content/reference/venture-delta/files/heated-bed/dy1.stl) \* 3
+1.[Heated bed mount](content/STL/heated-bed/heated_bed_mount_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/heated-bed/dy1.webp)
 
@@ -102,7 +102,7 @@ status: reference
 
 ### Printed parts
 
-1.[Heated bed baffles](content/reference/venture-delta/files/heated-bed/dy2.stl) \* 2
+1.[Heated bed baffles](content/STL/heated-bed/heated_bed_baffle_x2.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/heated-bed/dy2.webp)
 
@@ -137,7 +137,7 @@ status: reference
 
 ### Printed parts
 
-1.[Rear Heated Bed Baffle](content/reference/venture-delta/files/heated-bed/dy3.stl) \* 1
+1.[Rear Heated Bed Baffle](content/STL/heated-bed/rear_heated_bed_baffle_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/heated-bed/dy3.webp)
 

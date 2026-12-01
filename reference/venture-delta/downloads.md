@@ -1,87 +1,35 @@
 ---
-title: Original STL and PDF Downloads
+title: Original Drawings & Downloads
 eyebrow: Venture Delta / Archive
-summary: All 48 upstream STLs and the original wiring PDF, grouped by chapter.
+summary: Official fixing plate DXFs, the wiring diagram, and an audit of Micromake’s repositories.
 status: reference
 ---
 
-These are the original Venture Delta files, not a validated parts set for experiment.DELTA. The frame chapter shipped no corner STL.
+## Electronics fixing plates
 
-## Lower Assembly
+Micromake’s [Venture-Delta DXF directory](https://github.com/micromake/Venture-Delta/tree/e3993cca62584ce6f7df90384454b5d4f629281e/DXFs) contains the original 2D profiles and mounting holes. These are the plates in the electrical fixtures chapters, not the three-piece printed top lid.
 
-See [[Assembly/lower|Lower Assembly]] for instructions and illustrations.
+| Drawing | Qty | Overall DXF bounds |
+| --- | ---: | --- |
+| [Bottom fixing plate V1.0 (DXF)](content/STL/lower/bottom_fixing_plate.dxf) · [[Assembly/Lower|Lower Assembly]] | 1 | 451.26 × 392.13 mm |
+| [Top fixing plate V1.0 (DXF)](content/STL/upper/top_fixing_plate.dxf) · [[Assembly/Upper|Upper Assembly]] | 1 | 369.50 × 320.00 mm |
 
-- [Lower skirt foot — dy1.stl](content/reference/venture-delta/files/lower/dy1.stl)
-- [Left side skirt — dy2.stl](content/reference/venture-delta/files/lower/dy2.stl)
-- [Right Skirt Switch — dy3.stl](content/reference/venture-delta/files/lower/dy3.stl)
-- [Right side skirt — dy4.stl](content/reference/venture-delta/files/lower/dy4.stl)
-- [Middle skirt — dy5.stl](content/reference/venture-delta/files/lower/dy5.stl)
-- [Screen mounting bracket — dy6.stl](content/reference/venture-delta/files/lower/dy6.stl)
-- [Screen front bezel — dy7.stl](content/reference/venture-delta/files/lower/dy7.stl)
+Both drawings declare millimetres. The dimensions are the bounds of the drawn geometry, not extrusion cut lengths. Verify material, thickness, countersinks, and fit on Raven Delta before ordering; the DXFs do not specify those as fabrication requirements.
 
-## Transmission Assembly
+## Other downloads
 
-See [[Assembly/transmission|Transmission Assembly]] for instructions and illustrations.
+- [Venture Delta wiring diagram (PDF)](content/reference/venture-delta/files/line-connection/jxt.pdf) — see [[Assembly/Line Connection|Line Connection]].
+- [[bom?kind=print|Printable parts in the BOM]] — includes all 48 original STL downloads and quantities.
 
-- [Linear rail guide — dy1.stl](content/reference/venture-delta/files/transmission/dy1.stl)
-- [Linear rail stop — dy2.stl](content/reference/venture-delta/files/transmission/dy2.stl)
-- [Slider pads — dy3.stl](content/reference/venture-delta/files/transmission/dy3.stl)
-- [Slider decorative block — dy4.stl](content/reference/venture-delta/files/transmission/dy4.stl)
-- [Belt tension adjuster — dy5.stl](content/reference/venture-delta/files/transmission/dy5.stl)
+## Micromake repository audit
 
-## Upper Assembly
+| Repository | Build files found |
+| --- | --- |
+| [Venture-Delta](https://github.com/micromake/Venture-Delta/tree/e3993cca62584ce6f7df90384454b5d4f629281e) | The two plate DXFs above. `CADs/test.step`, `STLs/stl.stl`, and `firmware/printer.cfg` are placeholders. The earlier bottom DXF under `CADs/` is identical to the current one. No releases or tags found. |
+| [docs](https://github.com/micromake/docs/tree/b75459bb2d3f83b01088cafd526412ec89aa324a/docs/delta) | English guide. Its 48 STL files and wiring PDF match the files in `micromake.github.io` byte for byte. |
+| [micromake.github.io](https://github.com/micromake/micromake.github.io/tree/fab064438fbcfcf2625a99e9c2b067d46c7ee55b/docs/delta) | Source already used for this wiki’s archive; no separate plate or frame drawings found. |
+| [wiki](https://github.com/micromake/wiki/tree/f69b5761b4ba5027e14da2ad66d081c28d7069f3/docs/delta) | Earlier guide text and illustrations; no additional CAD or cut files found. |
+| [KlipperScreen](https://github.com/micromake/KlipperScreen/tree/d39af29624585aef62a5274a954bb3cce840f861) | Touchscreen UI fork; no printer drawings found. |
+| [helixscreen](https://github.com/micromake/helixscreen/tree/a9482f19ed557c21d34a773ed774fcdcb6697e64) | Touchscreen UI fork with a [Venture Delta catalog entry and image](https://github.com/micromake/helixscreen/commit/c3ae1bef669869f1a9f74e87100e5292c9c6349d), not mechanical drawings. |
 
-See [[Assembly/upper|Upper Assembly]] for instructions and illustrations.
-
-- [Limit swtich mount — dy1.stl](content/reference/venture-delta/files/upper/dy1.stl)
-- [Upper skirt corner — dy2.stl](content/reference/venture-delta/files/upper/dy2.stl)
-- [Left side skirt — dy3.stl](content/reference/venture-delta/files/upper/dy3.stl)
-- [Right side skirt — dy4.stl](content/reference/venture-delta/files/upper/dy4.stl)
-- [Middle skirt — dy5.stl](content/reference/venture-delta/files/upper/dy5.stl)
-- [Base plate connector — dy6.stl](content/reference/venture-delta/files/upper/dy6.stl)
-- [Short isolation columns — dy7.stl](content/reference/venture-delta/files/upper/dy7.stl)
-- [Long isolation columns — dy8.stl](content/reference/venture-delta/files/upper/dy8.stl)
-- [Fan adapter — dy9.stl](content/reference/venture-delta/files/upper/dy9.stl)
-
-## Effector Assembly
-
-See [[Assembly/effector|Effector Assembly]] for instructions and illustrations.
-
-- [Extruder body — dy1.stl](content/reference/venture-delta/files/effector/dy1.stl)
-- [Logo — dy10.stl](content/reference/venture-delta/files/effector/dy10.stl)
-- [Wire threader tool — dy11.stl](content/reference/venture-delta/files/effector/dy11.stl)
-- [Pipe clips — dy12.stl](content/reference/venture-delta/files/effector/dy12.stl)
-- [Connecting rod parts — dy13.stl](content/reference/venture-delta/files/effector/dy13.stl)
-- [Extruder idler — dy2.stl](content/reference/venture-delta/files/effector/dy2.stl)
-- [CPAP pipe mount — dy3.stl](content/reference/venture-delta/files/effector/dy3.stl)
-- [Air duct guide — dy4.stl](content/reference/venture-delta/files/effector/dy4.stl)
-- [Duct connector — dy5.stl](content/reference/venture-delta/files/effector/dy5.stl)
-- [Air duct fixing column — dy6.stl](content/reference/venture-delta/files/effector/dy6.stl)
-- [Air-blocking ring — dy7.stl](content/reference/venture-delta/files/effector/dy7.stl)
-- [Air duct — dy8.stl](content/reference/venture-delta/files/effector/dy8.stl)
-- [Decorative front — dy9.stl](content/reference/venture-delta/files/effector/dy9.stl)
-
-## Heated Bed Assembly
-
-See [[Assembly/heated-bed|Heated Bed Assembly]] for instructions and illustrations.
-
-- [Heated bed mount — dy1.stl](content/reference/venture-delta/files/heated-bed/dy1.stl)
-- [Heated bed baffles — dy2.stl](content/reference/venture-delta/files/heated-bed/dy2.stl)
-- [Rear Heated Bed Baffle — dy3.stl](content/reference/venture-delta/files/heated-bed/dy3.stl)
-
-## Line Connection
-
-See [[Assembly/line-connection|Line Connection]] for instructions and illustrations.
-
-- [2020 profile cover — dy1.stl](content/reference/venture-delta/files/line-connection/dy1.stl)
-- [Silencer — dy10.stl](content/reference/venture-delta/files/line-connection/dy10.stl)
-- [Muffler — dy11.stl](content/reference/venture-delta/files/line-connection/dy11.stl)
-- [3030 profile cover — dy2.stl](content/reference/venture-delta/files/line-connection/dy2.stl)
-- [Upper and lower edges — dy3.stl](content/reference/venture-delta/files/line-connection/dy3.stl)
-- [Intermediate flange — dy4.stl](content/reference/venture-delta/files/line-connection/dy4.stl)
-- [Fan bracket — dy5.stl](content/reference/venture-delta/files/line-connection/dy5.stl)
-- [Cover Plate Connector — dy6.stl](content/reference/venture-delta/files/line-connection/dy6.stl)
-- [Cover plate — dy7.stl](content/reference/venture-delta/files/line-connection/dy7.stl)
-- [Filament holder — dy8.stl](content/reference/venture-delta/files/line-connection/dy8.stl)
-- [Type-c clip — dy9.stl](content/reference/venture-delta/files/line-connection/dy9.stl)
-- [Wiring diagram — jxt.pdf](content/reference/venture-delta/files/line-connection/jxt.pdf)
+Still missing: original corner CAD, an assembled frame model, and a verified 2040 crossbeam cut length or tower spacing. The fixing plate outlines and mounting holes are useful references for checking the frame, but do not on their own establish those dimensions.

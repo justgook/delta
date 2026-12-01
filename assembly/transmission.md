@@ -40,11 +40,11 @@ status: reference
 
 ### Printed parts
 
-1.[Linear rail guide](content/reference/venture-delta/files/transmission/dy1.stl) \* 2
+1.[Linear rail guide](content/STL/transmission/linear_rail_guide_x2.stl) \* 2
 
 ![image.webp](content/reference/venture-delta/files/transmission/dy1.webp)
 
-2.[Linear rail stop](content/reference/venture-delta/files/transmission/dy2.stl) \* 3
+2.[Linear rail stop](content/STL/transmission/%5Ba%5D_linear_rail_stop_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/transmission/dy2.webp)
 
@@ -111,11 +111,11 @@ status: reference
 
 ### Printed parts
 
-1.[Slider pads](content/reference/venture-delta/files/transmission/dy3.stl) \* 3
+1.[Slider pads](content/STL/transmission/slider_pad_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/transmission/dy3.webp)
 
-2.[Slider decorative block](content/reference/venture-delta/files/transmission/dy4.stl) \* 3
+2.[Slider decorative block](content/STL/transmission/slider_decorative_block_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/transmission/dy4.webp)
 
@@ -153,7 +153,7 @@ status: reference
 
 ### Printed parts
 
-1.[Belt tension adjuster](content/reference/venture-delta/files/transmission/dy5.stl) \* 3
+1.[Belt tension adjuster](content/STL/transmission/belt_tension_adjuster_x3.stl) \* 3
 
 ![image.webp](content/reference/venture-delta/files/transmission/dy5.webp)
 

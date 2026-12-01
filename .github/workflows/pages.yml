@@ -25,12 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Build wiki
-        id: wiki
-        uses: justgook/wiki@e8ed00d72e81565436fc899b7cedb261b1711461
+        run: make build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ steps.wiki.outputs.path }}
+          path: build.nosync/wiki-site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
