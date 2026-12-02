@@ -420,6 +420,47 @@ test('the three bed baffles form a 310 mm opening and fasten across the lower ra
     }
 });
 
+test('one vertical linear rail seats on each inward upright face', () => {
+    const { groups, transmission, dispose } = buildFrame();
+    try {
+        assert.equal(transmission.children.length, 6);
+        for (let i = 0; i < 3; i++) {
+            const [rail, carriage] = transmission.children.slice(i * 2, i * 2 + 2);
+            assert.ok(rail.worldToLocal(carriage.position.clone()).distanceTo(new Vector3(0, -120, 0)) < 1e-8);
+            assert.deepEqual(size(carriage.geometry).map(n => Math.round(n * 10) / 10), [27, 45.4, 5]);
+            assert.deepEqual(carriage.geometry.groups.map(group => group.materialIndex), [0, 1, 2, 3, 4]);
+            const upright = groups[0].parts[i];
+            assert.deepEqual(size(rail.geometry), [12, 550, 8]);
+            const top = upright.worldToLocal(rail.localToWorld(new Vector3()));
+            const bottom = upright.worldToLocal(rail.localToWorld(new Vector3(0, -550, 0)));
+            assert.ok(top.distanceTo(new Vector3(0, 15, frameLayout.uprightLength / 2 - 40)) < 1e-8);
+            assert.ok(bottom.distanceTo(top.clone().add(new Vector3(0, 0, -550))) < 1e-8);
+        }
+    } finally {
+        dispose();
+    }
+});
+
+test('each printed rail stop sits below its rail with the screw on the upright slot', () => {
+    const file = readFileSync(new URL('../STL/transmission/%5Ba%5D_linear_rail_stop_x3.stl', import.meta.url));
+    const railStop = new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    const { transmission, dispose } = buildFrame(undefined, undefined, { railStop });
+    try {
+        assert.equal(transmission.children.length, 9);
+        for (let i = 0; i < 9; i += 3) {
+            const rail = transmission.children[i];
+            const stop = transmission.children[i + 2];
+            assert.equal(stop.geometry, railStop);
+            const top = rail.worldToLocal(stop.localToWorld(new Vector3(0, 9.3, railStop.boundingBox.max.z)));
+            assert.ok(top.distanceTo(new Vector3(0, -550, 0)) < 1e-8);
+            const bore = rail.worldToLocal(stop.localToWorld(new Vector3(12.8, 9.3, 59.6)));
+            assert.ok(Math.abs(bore.x) < 1e-8 && bore.y < top.y && Math.abs(bore.z - 12.8) < 1e-8);
+        }
+    } finally {
+        dispose();
+    }
+});
+
 test('picking selects the nearest visible part and ignores hidden meshes', () => {
     const { frame, groups, dispose } = buildFrame();
     try {

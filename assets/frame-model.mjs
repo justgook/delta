@@ -5,6 +5,7 @@ import { buildFlanges } from './flange.mjs';
 import { buildHeatedBed } from './heated-bed.mjs';
 import { addLowerElectronics } from './lower-electronics.mjs';
 import { addSkirtTrim } from './skirt-trim.mjs';
+import { buildTransmission } from './transmission.mjs';
 
 // Preview coordinates in mm (+Y up). Uprights sit flush with the outer corner faces.
 const bracketGap = 750; // Venture Delta guide: clear distance between corners
@@ -240,6 +241,7 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
     const lidBase = frontBeam.position.y + beamHeight / 2 + 66 - 4; // Flush with the upper skirts.
     const flange = buildFlanges(uprights.parts, trimGeometry, trimMaterial, accentMaterial, cornerHeight);
     const finishing = buildFinishing(trimGeometry, trimMaterial, frontBeam, topPlate, lidBase);
+    const transmission = buildTransmission(uprights.parts, uprightLength - cornerHeight, trimGeometry.railStop, accentMaterial);
     const heatedBed = buildHeatedBed(lower.parts, trimGeometry, trimMaterial, beamHeight, beamWidth);
     const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1], [upperAssembly, 1],
         [finishing, 1], [heatedBed.assembly, -1]];
@@ -254,6 +256,7 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
         finishing,
         flange,
         heatedBed: heatedBed.assembly,
+        transmission: transmission.assembly,
         feet,
         lowerParts: [...feet, ...trim.parts.lower, ...(plate ? [plate, ...electronics.parts] : [])],
         upperParts: [...upperCorners, ...trim.parts.upper, ...limitMounts, ...(topPlate ? [topPlate] : []), ...(baseConnector ? [baseConnector] : [])],
@@ -271,6 +274,7 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
             footGeometry?.dispose();
             trim.dispose();
             heatedBed.dispose();
+            transmission.dispose();
             trimMaterial.dispose();
             plateGeometry?.dispose();
             plateMaterial?.dispose();
