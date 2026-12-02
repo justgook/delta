@@ -5,13 +5,14 @@ summary: Search by part ID or standard, filter by assembly or type, and open par
 status: in-progress
 ---
 
-Start with the frame hardware and the printable parts from the original Venture Delta guide. **This is not a verified shopping list:** crossbeam cut lengths are unknown, frame fasteners may change with the printed corners, and the archived STLs are not yet validated for Raven Delta. A Part ID is either a standard plus size (for example, `ISO 4762 M4×10`) or a descriptive `snake_case` name. The fabrication files live under `STL/`, grouped by assembly except for the shared `STL/skirts/` folder. STL filenames use the Part ID with [Voron-style color and quantity markers](#/print-files). For a shared skirt, the filename gives the total print count and the BOM lists the number installed in each assembly.
+Start with the frame hardware and the printable parts from the original Venture Delta guide. **This is not a verified shopping list:** frame fasteners may change with the printed corners, and the archived STLs are not yet validated for Raven Delta. A Part ID is either a standard plus size (for example, `ISO 4762 M4×10`) or a descriptive `snake_case` name. The fabrication files live under `STL/`, grouped by assembly except for the shared `STL/skirts/` folder. STL filenames use the Part ID with [Voron-style color and quantity markers](#/print-files). For a shared skirt, the filename gives the total print count and the BOM lists the number installed in each assembly.
 
 ```assembly-bom
 part_id	assembly	quantity	kind	description	source	notes
 aluminum_extrusion_3030_830mm	frame	3	hardware	3030 upright, 830 mm	guide	Derived cut length: 750 mm between brackets plus two 40 mm corners, flush with the upright ends.
-aluminum_extrusion_2040	frame	6	hardware	2040 crossbeam	guide	Three per ring. Cut length unverified.
+aluminum_extrusion_2040_400mm	frame	6	hardware	2040 crossbeam, 400 mm	guide	Measured cut length: 400 mm. Three per ring.
 structural_corner_bracket	frame	6	print	Printed structural corner bracket	content/STL/frame/structural_corner_bracket_x6.stl	Fit prototype only. Print one to check the interfaces; not validated for use on a running printer.
+frame_motor	frame	6	print	Motor corner bracket	content/STL/frame/frame_motor_x6.stl	Alternative to structural_corner_bracket, not an additional set. Print one for a fit check; not validated for use on a running printer.
 drop_in_t_nut_30_series_m4	frame	6	hardware	30-series M4 drop-in T-nut	guide	Original kit hardware; recheck for the printed corners.
 t_nut_20_series_m4	frame	12	hardware	20-series M4 T-nut	guide	Original kit hardware; recheck for the printed corners.
 ISO 4762 M4×10	frame	18	hardware	M4 × 10 hex socket head cap screw	guide	DIN 912 designation. Original kit: 6 for uprights, 12 for crossbeams. Recheck for the printed corners.

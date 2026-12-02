@@ -11,7 +11,7 @@ Keep the Venture Delta frame geometry and assembly layout 1:1. The only planned 
 
 The metal-corner fastening instructions below are reference only. Verify the printed design’s fit and stiffness and decide how it will be fastened before using it on a running printer.
 
-The 3030 upright cut length is **830 mm**, derived from the original 750 mm clear span plus two 40 mm corners, flush with the upright ends. Open the [[3d-preview|interactive frame preview]] to inspect the uprights and crossbeam rings. The crossbeam lengths are still provisional, and the colored corners are fit prototypes.
+The 3030 upright cut length is **830 mm**, derived from the original 750 mm clear span plus two 40 mm corners, flush with the upright ends. Open the [[3d-preview|interactive frame preview]] to inspect the uprights and crossbeam rings. The six 2040 crossbeams measure **400 mm** each. The preview shows the printed motor corner prototype with the crossbeams laid flat against the outside of the corner wings.
 
 ## Original Venture Delta instructions
 

@@ -1,5 +1,5 @@
 // Standalone modified Mini Kossel motor corner, based on Johann C. Rocholl's Kossel.
-// Upstream: https://github.com/jcrocholl/kossel — see LICENSE for GPLv3 terms.
+// Upstream: https://github.com/jcrocholl/kossel — see frame_motor.LICENSE.txt for GPLv3 terms.
 
 $fn = 24;
 

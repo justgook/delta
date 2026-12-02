@@ -1,15 +1,19 @@
 import { ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, Vector3 } from './frame-three.mjs';
 
-// Preview coordinates in mm (+Y up). Uprights sit flush with both 40 mm
-// corners, which are the same height as the installed 2040 crossbeams.
+// Preview coordinates in mm (+Y up). Uprights sit flush with the outer corner faces.
 const bracketGap = 750; // Venture Delta guide: clear distance between corners
-const ringHeight = 40;
+const cornerHeight = 40;
+const socketOffset = 5; // frame_motor.scad: the socket center is at local Y = -5 mm
+const beamLength = 400;
+const beamWidth = 40;
+const beamHeight = 20;
+const beamInset = cornerHeight - beamHeight / 2;
+// frame_motor.scad wing shoulder, measured from the upright axis along and across the beam.
+const wingSetback = 27.923582;
+const wingOutset = 8.165064;
 export const frameLayout = {
-    uprightLength: bracketGap + 2 * ringHeight,
-    ringHeight,
-    towerPitch: 440, // provisional center-to-center spacing along a side
-    beamSetback: 38,  // provisional prototype interface, matching beam_start in the corner SCAD
-    ringInset: ringHeight / 2,
+    uprightLength: bracketGap + 2 * cornerHeight,
+    towerPitch: beamLength + 2 * wingSetback,
 };
 
 // Simplified exterior T-slots, not a vendor cross-section. Extrusion runs along +Z.
@@ -42,14 +46,15 @@ function profileGeometry(width, height, length, faceSlots, slotWidth) {
 }
 
 export function buildFrame(cornerGeometry) {
-    const { uprightLength, ringHeight, towerPitch, beamSetback, ringInset } = frameLayout;
+    const { uprightLength, towerPitch } = frameLayout;
+    cornerGeometry?.computeBoundingBox();
     const frame = new Group();
     frame.name = 'frame';
     const groups = [
         { id: 'uprights', label: '3030 uprights' },
         { id: 'lower-ring', label: 'Lower 2040 ring' },
         { id: 'upper-ring', label: 'Upper 2040 ring' },
-        ...(cornerGeometry ? [{ id: 'corners', label: 'Prototype corners' }] : []),
+        ...(cornerGeometry ? [{ id: 'corners', label: 'Motor corners' }] : []),
     ].map(spec => {
         const object = new Group();
         object.name = spec.id;
@@ -62,7 +67,7 @@ export function buildFrame(cornerGeometry) {
     const cornerMaterial = cornerGeometry && new MeshStandardMaterial({ color: 0xcc5239, roughness: 0.66 });
     const material = new MeshStandardMaterial({ color: 0x747b89, metalness: 0.28, roughness: 0.48 });
     const post = profileGeometry(30, 30, uprightLength, [[0], [0], [0], [0]], 8);
-    const beam = profileGeometry(ringHeight, 20, towerPitch - 2 * beamSetback, [[-10, 10], [0], [], [0]], 6);
+    const beam = profileGeometry(beamWidth, beamHeight, beamLength, [[-10, 10], [0], [], [0]], 6);
     const radius = towerPitch / Math.sqrt(3);
     const towers = [0, 1, 2].map(i => {
         const angle = Math.PI / 2 + i * 2 * Math.PI / 3;
@@ -80,23 +85,25 @@ export function buildFrame(cornerGeometry) {
 
         for (const [level, ring] of cornerRings.entries()) {
             const corner = new Mesh(cornerGeometry, cornerMaterial);
-            corner.name = `Tower ${i + 1} ${level === 0 ? 'lower' : 'upper'} prototype corner`;
-            corner.position.set(tower.x, level === 0 ? 0 : uprightLength - ringHeight, tower.z);
+            corner.name = `Tower ${i + 1} ${level === 0 ? 'lower' : 'upper'} motor corner`;
+            const printBottom = cornerGeometry.boundingBox.min.z;
+            corner.position.set(tower.x, level === 0 ? -printBottom : uprightLength + printBottom, tower.z);
             corner.rotation.order = 'YXZ';
             corner.rotation.set(-Math.PI / 2, radialYaw, 0); // SCAD +Z up, +Y toward frame center
+            if (level === 1) corner.rotateY(Math.PI); // Flip top/bottom without turning the motor outward.
+            corner.translateY(socketOffset);
             ring.add(corner);
         }
 
         const next = towers[(i + 1) % towers.length];
         const center = tower.clone().lerp(next, 0.5);
+        center.setLength(center.length() + wingOutset + beamWidth / 2);
         const direction = next.clone().sub(tower);
-        for (const [ring, height] of [[lower, ringInset], [upper, uprightLength - ringInset]]) {
+        for (const [ring, height] of [[lower, beamInset], [upper, uprightLength - beamInset]]) {
             const crossbeam = new Mesh(beam, material);
             crossbeam.name = `Crossbeam ${i + 1}`;
             crossbeam.position.set(center.x, height, center.z);
             crossbeam.rotation.y = Math.atan2(direction.x, direction.z);
-            // Stand the 40 mm face upright, with the smooth local -Y face outward.
-            crossbeam.rotateZ(Math.PI / 2);
             ring.object.add(crossbeam);
         }
     }

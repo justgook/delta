@@ -12,14 +12,14 @@ Project wiki built with [justgook/wiki](https://github.com/justgook/wiki).
 - `make build` — package the site in `build.nosync/wiki-site/` (requires rsync and Node.js 22+).
 - `make manual-prototype` — render the Typst sample to `build.nosync/bed-mount-prototype.pdf`.
 - `make clean` — remove `build.nosync/`, including the local wiki engine and npm dependencies, without removing committable documentation assets.
-- `make doc-assets` — refresh the checked-in Three.js bundle, license, and corner STL (requires npm and OpenSCAD when their outputs need regenerating; neither is needed to serve or build). On macOS, set `OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD` if it isn’t on your PATH.
+- `make doc-assets` — refresh the checked-in Three.js bundle, license, and corner STLs (requires npm and OpenSCAD when their outputs need regenerating; neither is needed to serve or build). On macOS, set `OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD` if it isn’t on your PATH.
 - `node --test .tools-src/frame-model.test.mjs` — check the frame group counts and geometry.
 
 Markdown lives in the repository root, `assembly/`, and `reference/venture-delta/`. Update `_sidebar.md` to add a page, `custom.css` to change the theme, and the TSV block in `bom.md` to add or update parts. Use an ISO/DIN designation plus size when known (for example, `ISO 4762 M4×10`); otherwise use a descriptive `snake_case` part ID. Use that ID as the base name for new print files; add `[a]_` for an accent and `_xN` for a fixed quantity. Encode the brackets as `%5Ba%5D` in links. A part ID can repeat across assemblies, with one row per part and assembly. Use an assembly ID from `custom.js` and `print` or `hardware` as the part type. Sources can be local `content/STL/<assembly>/` paths to the named STL or DXF, `content/STL/skirts/` paths for upper and lower skirts, HTTPS links, `guide` for the assembly instructions, or `—` when unavailable. Shared skirt filenames give the total print count; BOM quantities are per assembly. Keep the assembly IDs and top-level 3D groups aligned. The frame’s provisional dimensions and reusable profiles live in `assets/frame-model.mjs`; its viewer lives in `assets/frame-preview.mjs`.
 
 ## Project layout
 
-- `STL/<assembly>/` contains printable STLs and related fabrication files, including the upper and lower fixing plate DXFs and the frame corner’s OpenSCAD source. Filenames use the BOM part IDs; STL files also carry Voron-style color and quantity markers. Assembly folder names match the assembly IDs; `STL/skirts/` holds both upper and lower skirt parts.
+- `STL/<assembly>/` contains printable STLs and related fabrication files, including the upper and lower fixing plate DXFs and the frame corners’ OpenSCAD sources. Filenames use the BOM part IDs; STL files also carry Voron-style color and quantity markers. Assembly folder names match the assembly IDs; `STL/skirts/` holds both upper and lower skirt parts.
 - `assets/` contains the 3D viewer and its dependencies, not fabrication files.
 - `assembly/` contains the current build manuals. The original Venture Delta instructions and illustrations remain the working reference while the Raven Delta manuals evolve.
 

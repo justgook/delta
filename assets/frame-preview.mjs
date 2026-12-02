@@ -4,7 +4,7 @@ import {
 import { buildFrame, frameLayout } from './frame-model.mjs';
 
 async function loadCorner(signal) {
-    const url = new URL('../STL/frame/structural_corner_bracket_x6.stl', import.meta.url);
+    const url = new URL('../STL/frame/frame_motor_x6.stl', import.meta.url);
     const response = await fetch(url, { signal });
     if (!response.ok) throw new Error(`Corner STL request failed (${response.status})`);
     return new STLLoader().parse(await response.arrayBuffer());

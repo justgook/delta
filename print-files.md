@@ -5,7 +5,7 @@ summary: Browse printable parts and reference models for the structural corners.
 status: in-progress
 ---
 
-[[bom?kind=print|Browse printable parts in the BOM]] for STL links and quantities, grouped by assembly. The Venture Delta files are organized by assembly in `STL/`, with upper and lower skirts collected in `STL/skirts/`. They are named from their BOM IDs and are not yet fit-tested for Raven Delta. The original fixing plate DXFs are listed in [[Reference/Venture Delta/Downloads|Drawings & Downloads]]. The structural corner below is a new Raven Delta prototype.
+[[bom?kind=print|Browse printable parts in the BOM]] for STL links and quantities, grouped by assembly. The Venture Delta files are organized by assembly in `STL/`, with upper and lower skirts collected in `STL/skirts/`. They are named from their BOM IDs and are not yet fit-tested for Raven Delta. The original fixing plate DXFs are listed in [[Reference/Venture Delta/Downloads|Drawings & Downloads]]. The frame corners below are Raven Delta prototypes.
 
 ## STL filename key
 
@@ -36,6 +36,12 @@ The shared middle skirt has been repaired into one watertight solid. The plain l
 The frame needs six corners, but **print just one for a bench fit check**. The prototype follows the Mini Kossel’s curved nose, angled wings, and rounded triangular opening, redrawn around a 30 mm upright, two 2040 beam faces, and a 40 mm corner height. It uses a provisional 38 mm setback from the tower axis to each beam end to leave room for the corner shoulders. The motor pattern stays 31 × 31 mm; the 63 mm offset to the shaft-side face of the plate is provisional, not a measured Venture Delta dimension.
 
 Check the socket fit, T-nut engagement and screw lengths, motor and pulley clearance, and the belt centerline against the original hardware. The prototype has not been validated for rigidity or strength; don’t use it on a running printer yet.
+
+### Motor corner prototype
+
+[OpenSCAD source](content/STL/frame/frame_motor.scad) · [Prototype STL](content/STL/frame/frame_motor_x6.stl) · [GPLv3 license](content/STL/frame/frame_motor.LICENSE.txt)
+
+This modified Mini Kossel motor corner is an alternative to the structural corner above, not an additional set. It adds an F695-2RS bearing seat and models a 1.6 mm shim for a motor with a 35 mm shaft. The shim, motor, and bearing are not part of the STL. Print one to check fit and alignment before making a set.
 
 ### Corner design references
 
