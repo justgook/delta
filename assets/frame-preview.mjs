@@ -2,7 +2,10 @@ import {
     DirectionalLight, GridHelper, HemisphereLight, MeshStandardMaterial, OrbitControls, OrthographicCamera,
     Raycaster, Scene, STLLoader, WebGLRenderer,
 } from './frame-three.mjs';
+import { finishingFiles } from './finishing.mjs';
+import { flangeFiles } from './flange.mjs';
 import { buildFrame, frameLayout } from './frame-model.mjs';
+import { skirtTrimFiles } from './skirt-trim.mjs';
 
 async function loadMesh(path, signal) {
     const response = await fetch(new URL(path, import.meta.url), { signal });
@@ -23,18 +26,24 @@ export async function mountFramePreview(element, signal) {
     const spread = element.querySelector('[data-spread]');
     const status = element.querySelector('[role="status"]');
     const count = element.querySelector('[data-count]');
-    const meshes = await Promise.allSettled([
-        loadMesh('../STL/frame/frame_motor_x6.stl', signal),
-        loadMesh('../STL/skirts/lower_skirt_foot_x3.stl', signal),
-    ]);
-    const [cornerGeometry, footGeometry] = meshes.map(result => result.value);
+    const files = Object.entries({
+        corner: 'frame/frame_motor_x6.stl',
+        foot: 'skirts/lower_skirt_foot_x3.stl',
+        limitMount: 'upper/limit_switch_mount_x3.stl',
+        baseConnector: 'upper/base_plate_connector_x1.stl',
+        ...skirtTrimFiles,
+        ...finishingFiles,
+        ...flangeFiles,
+    })
+        .map(([id, path]) => [id, `../STL/${path}`]);
+    files.push(['plate', './bottom-fixing-plate.stl'], ['topPlate', './top-fixing-plate.stl']);
+    const meshes = await Promise.allSettled(files.map(([, path]) => loadMesh(path, signal)));
     if (signal.aborted) {
-        cornerGeometry?.dispose();
-        footGeometry?.dispose();
+        for (const result of meshes) result.value?.dispose();
         return;
     }
-    const missing = ['Motor corners', 'Lower skirt feet'].filter((_, i) => meshes[i].status === 'rejected');
-    const loadStatus = missing.length ? `Unavailable: ${missing.join(', ')}.` : '';
+    const { corner, foot, plate, ...trim } = Object.fromEntries(files.map(([id], i) => [id, meshes[i].value]));
+    const loadStatus = meshes.some(result => result.status === 'rejected') ? 'Some part models could not be loaded.' : '';
     const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
@@ -42,9 +51,15 @@ export async function mountFramePreview(element, signal) {
     viewport.replaceChildren(canvas);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-    const model = buildFrame(cornerGeometry, footGeometry);
+    const model = buildFrame(corner, foot, trim, plate);
     const frameParts = model.groups.flatMap(group => group.parts);
-    const parts = [...frameParts, ...model.feet];
+    const otherAssemblies = [
+        { assembly: model.lowerAssembly, label: 'Lower Assembly', parts: model.lowerParts },
+        { assembly: model.upperAssembly, label: 'Upper Assembly', parts: model.upperParts },
+        { assembly: model.flange, label: 'Flange Assembly', parts: model.flange.children },
+        { assembly: model.finishing, label: 'Final Touches', parts: model.finishing.children },
+    ];
+    const parts = [...frameParts, ...otherAssemblies.flatMap(group => group.parts)];
     const highlight = new MeshStandardMaterial({ color: 0xffc15c, emissive: 0x7f380a });
     const partRows = new Map();
     const groupToggles = [];
@@ -53,7 +68,7 @@ export async function mountFramePreview(element, signal) {
     const grid = new GridHelper(1000, 20, 0x59535a, 0x37333a);
     const key = new DirectionalLight(0xffefe8, 2.7);
     key.position.set(350, 800, 550);
-    scene.add(model.frame, model.lowerAssembly, grid, key, new HemisphereLight(0xe3ecff, 0x8f7880, 2.1));
+    scene.add(model.frame, ...otherAssemblies.map(group => group.assembly), grid, key, new HemisphereLight(0xe3ecff, 0x8f7880, 2.1));
 
     const targetY = frameLayout.uprightLength / 2;
     const camera = new OrthographicCamera(-500, 500, 500, -500, 1, 4000);
@@ -62,7 +77,7 @@ export async function mountFramePreview(element, signal) {
     controls.minZoom = 0.5;
     controls.maxZoom = 5;
     controls.target.set(0, targetY, 0);
-    camera.position.set(180, targetY + 355, 1120);
+    camera.position.set(-780, targetY + 355, 860);
     controls.update();
     controls.saveState();
 
@@ -186,12 +201,13 @@ export async function mountFramePreview(element, signal) {
         expandGroup(false);
     }
     expandFrame(false);
-    if (model.feet.length) {
+    for (const { assembly, label, parts } of otherAssemblies) {
+        if (!parts.length) continue;
         const body = table.createTBody();
         const rows = [];
-        const expandLower = addFolder(body, model.lowerAssembly.name, 'Lower Assembly', model.feet, rows);
-        for (const foot of model.feet) rows.push(addPart(body, foot, () => expandLower(true)));
-        expandLower(false);
+        const expand = addFolder(body, assembly.name, label, parts, rows);
+        for (const part of parts) rows.push(addPart(body, part, () => expand(true)));
+        expand(false);
     }
 
     let press;

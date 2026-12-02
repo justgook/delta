@@ -4,9 +4,12 @@ const assemblies = [
     { id: "lower", name: "Lower Assembly" },
     { id: "transmission", name: "Transmission Assembly" },
     { id: "upper", name: "Upper Assembly" },
+    { id: "silencer", name: "Silencer Assembly" },
     { id: "effector", name: "Effector Assembly" },
     { id: "heated-bed", name: "Heated Bed Assembly" },
     { id: "line-connection", name: "Line Connection" },
+    { id: "flange", name: "Flange Assembly" },
+    { id: "finishing", name: "Final Touches" },
 ];
 
 function parseBom(source) {

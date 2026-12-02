@@ -11,9 +11,12 @@
 - [[Assembly/Lower|Lower Assembly]]
 - [[Assembly/Transmission|Transmission Assembly]]
 - [[Assembly/Upper|Upper Assembly]]
+- [[Assembly/Silencer|Silencer Assembly]]
 - [[Assembly/Effector|Effector Assembly]]
 - [[Assembly/Heated Bed|Heated Bed Assembly]]
 - [[Assembly/Line Connection|Line Connection]]
+- [[Assembly/Flange|Flange Assembly]]
+- [[Assembly/Finishing|Final Touches]]
 
 ## Build Resources
 

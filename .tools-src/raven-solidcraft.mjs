@@ -89,24 +89,24 @@ const lidPanel = 'Cover plate panel';
 const lidConnector = 'Cover plate center connector';
 const lidHeight = 'upright_length + lid_lift';
 group(lid);
-add('file.insert_mesh', { path: 'STL/line-connection/cover_plate_x3.stl', name: lidPanel, units: 'mm' });
+add('file.insert_mesh', { path: 'STL/finishing/cover_plate_x3.stl', name: lidPanel, units: 'mm' });
 look(lidPanel, '#485467');
 replicate(lidPanel, [0, 1, 2].map(i => {
     const axes = rotateZ(i * 2 * Math.PI / 3);
     const [x, y] = axes;
     return [axes, [0, 1].map(j => -113.531 * x[j] - 168.5 * y[j]).concat(lidHeight)];
 }));
-add('file.insert_mesh', { path: 'STL/line-connection/cover_plate_connector_x1.stl', name: lidConnector, units: 'mm' });
+add('file.insert_mesh', { path: 'STL/finishing/cover_plate_connector_x1.stl', name: lidConnector, units: 'mm' });
 look(lidConnector, '#485467');
 move(`${lidConnector}:1`, rotateZ(0), [-20, -15, `${lidHeight} - 6 mm`]);
 
 // The archived files have slicer/export origins, not installed transforms.
 // Stage one independent component per source mesh, with room between them.
-for (const [i, assembly] of ['lower', 'transmission', 'upper', 'effector', 'heated-bed', 'line-connection'].entries()) {
+for (const [i, assembly] of ['lower', 'transmission', 'upper', 'effector', 'heated-bed', 'line-connection', 'silencer', 'flange', 'finishing'].entries()) {
     const bucket = `${assembly} - unplaced`;
     group(bucket, 'Unplaced STL library');
     const parts = readdirSync(`STL/${assembly}`).filter(file => file.endsWith('.stl') &&
-        !(assembly === 'line-connection' && ['cover_plate_x3.stl', 'cover_plate_connector_x1.stl'].includes(file))).sort();
+        !(assembly === 'finishing' && ['cover_plate_x3.stl', 'cover_plate_connector_x1.stl'].includes(file))).sort();
     for (const [j, file] of parts.entries()) {
         const name = file.replace(/^\[a\]_/, '').replace(/(?:_x\d+)?\.stl$/, '').replaceAll('_', ' ');
         add('file.insert_mesh', { path: `STL/${assembly}/${file}`, name, units: 'mm', origin: true });

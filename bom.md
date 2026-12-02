@@ -27,7 +27,7 @@ right_side_skirt	lower	2	print	Right side skirt	content/STL/skirts/right_side_sk
 middle_skirt	lower	2	print	Middle skirt	content/STL/skirts/middle_skirt_x6.stl	Shared print set: three upper, two lower, one spare.
 screen_mounting_bracket	lower	1	print	Screen mounting bracket	content/STL/lower/screen_mounting_bracket_x1.stl	—
 screen_front_bezel	lower	1	print	Screen front bezel	content/STL/lower/screen_front_bezel_x1.stl	—
-bottom_fixing_plate	lower	1	hardware	Bottom electronics fixing plate	content/STL/lower/bottom_fixing_plate.dxf	Original DXF V1.0. Verify material, thickness and fit.
+bottom_fixing_plate	lower	1	hardware	Bottom electronics fixing plate	content/STL/lower/bottom_fixing_plate.dxf	Original DXF V1.0. Preview assumes 3 mm thickness; verify thickness, material, and fit before cutting.
 linear_rail_guide	transmission	2	print	Linear rail guide	content/STL/transmission/linear_rail_guide_x2.stl	Alignment tool; remove after mounting the rail.
 linear_rail_stop	transmission	3	print	Linear rail stop	content/STL/transmission/%5Ba%5D_linear_rail_stop_x3.stl	—
 slider_pad	transmission	3	print	Slider pad	content/STL/transmission/slider_pad_x3.stl	—
@@ -38,11 +38,13 @@ upper_skirt_corner	upper	3	print	Upper skirt corner	content/STL/skirts/upper_ski
 left_side_skirt	upper	3	print	Left side skirt	content/STL/skirts/left_side_skirt_x6.stl	—
 right_side_skirt	upper	3	print	Right side skirt	content/STL/skirts/right_side_skirt_x5.stl	—
 middle_skirt	upper	3	print	Middle skirt	content/STL/skirts/middle_skirt_x6.stl	Shared print set: three upper, two lower, one spare.
-top_fixing_plate	upper	1	hardware	Top electronics fixing plate	content/STL/upper/top_fixing_plate.dxf	Original DXF V1.0. Verify material, thickness and fit.
+top_fixing_plate	upper	1	hardware	Top electronics fixing plate	content/STL/upper/top_fixing_plate.dxf	Original DXF V1.0. Preview assumes 3 mm thickness; verify thickness, material, and fit before cutting.
 base_plate_connector	upper	1	print	Base plate connector	content/STL/upper/base_plate_connector_x1.stl	—
 short_isolation_column	upper	8	print	Short isolation column	content/STL/upper/short_isolation_column_x8.stl	—
 long_isolation_column	upper	2	print	Long isolation column	content/STL/upper/long_isolation_column_x2.stl	—
 fan_adapter	upper	As needed	print	Fan adapter	content/STL/upper/fan_adapter.stl	Preinstalled on the original kit’s CPAP fan; print as a replacement.
+silencer	silencer	1	print	Silencer	content/STL/silencer/silencer_x1.stl	—
+muffler	silencer	1	print	Muffler	content/STL/silencer/muffler_x1.stl	—
 extruder_body	effector	1	print	Extruder body	content/STL/effector/extruder_body_x1.stl	—
 extruder_idler	effector	1	print	Extruder idler	content/STL/effector/extruder_idler_x1.stl	—
 cpap_pipe_mount	effector	1	print	CPAP pipe mount	content/STL/effector/cpap_pipe_mount_x1.stl	—
@@ -61,15 +63,13 @@ heated_bed_baffle	heated-bed	2	print	Heated bed baffle	content/STL/heated-bed/he
 rear_heated_bed_baffle	heated-bed	1	print	Rear heated bed baffle	content/STL/heated-bed/rear_heated_bed_baffle_x1.stl	—
 profile_cable_clip_2020	line-connection	As needed	print	2020 profile cable clip	content/STL/line-connection/profile_cable_clip_2020.stl	Qty and length depend on cable routing.
 profile_cable_clip_3030	line-connection	As needed	print	3030 profile cable clip	content/STL/line-connection/profile_cable_clip_3030.stl	Qty and length depend on cable routing.
-upper_and_lower_edges	line-connection	6	print	Upper and lower edges	content/STL/line-connection/upper_and_lower_edges_x6.stl	—
-intermediate_flange	line-connection	6	print	Intermediate flange	content/STL/line-connection/%5Ba%5D_intermediate_flange_x6.stl	—
-fan_bracket	line-connection	1	print	Fan bracket	content/STL/line-connection/fan_bracket_x1.stl	—
-cover_plate_connector	line-connection	1	print	Cover plate connector	content/STL/line-connection/cover_plate_connector_x1.stl	—
-cover_plate	line-connection	3	print	Cover plate	content/STL/line-connection/cover_plate_x3.stl	—
-filament_holder	line-connection	1	print	Filament holder	content/STL/line-connection/filament_holder_x1.stl	—
 usb_c_clip	line-connection	As needed	print	USB-C clip	content/STL/line-connection/usb_c_clip.stl	No fixed quantity given.
-silencer	line-connection	1	print	Silencer	content/STL/line-connection/silencer_x1.stl	—
-muffler	line-connection	1	print	Muffler	content/STL/line-connection/muffler_x1.stl	—
+upper_and_lower_edges	flange	6	print	Upper and lower edges	content/STL/flange/upper_and_lower_edges_x6.stl	—
+intermediate_flange	flange	6	print	Intermediate flange	content/STL/flange/%5Ba%5D_intermediate_flange_x6.stl	—
+fan_bracket	finishing	1	print	Fan bracket	content/STL/finishing/fan_bracket_x1.stl	—
+cover_plate_connector	finishing	1	print	Cover plate connector	content/STL/finishing/cover_plate_connector_x1.stl	—
+cover_plate	finishing	3	print	Cover plate	content/STL/finishing/cover_plate_x3.stl	—
+filament_holder	finishing	1	print	Filament holder	content/STL/finishing/filament_holder_x1.stl	—
 ```
 
 See [[3d-preview|3D Preview]] for the frame model or [[Print Files]] for the printed corner references.

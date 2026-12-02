@@ -1,4 +1,9 @@
-import { ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, Vector3 } from './frame-three.mjs';
+import { CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, Vector3, mergeGeometries } from './frame-three.mjs';
+
+import { buildFinishing } from './finishing.mjs';
+import { buildFlanges } from './flange.mjs';
+import { addLowerElectronics } from './lower-electronics.mjs';
+import { addSkirtTrim } from './skirt-trim.mjs';
 
 // Preview coordinates in mm (+Y up). Uprights sit flush with the outer corner faces.
 const bracketGap = 750; // Venture Delta guide: clear distance between corners
@@ -45,7 +50,37 @@ function profileGeometry(width, height, length, faceSlots, slotWidth) {
     return new ExtrudeGeometry(shape, { depth: length, bevelEnabled: false }).translate(0, 0, -length / 2);
 }
 
-export function buildFrame(cornerGeometry, footGeometry) {
+// Match the motor face, shim and shaft in frame_motor.scad. The pulley is only a silhouette.
+const motorFace = 44 + 1.6;
+const motorWidth = 42.2;
+
+function motorWithPulley() {
+    const half = motorWidth / 2;
+    const edge = half - 4;
+    const outline = new Shape([
+        [-edge, -half], [edge, -half], [half, -edge], [half, edge],
+        [edge, half], [-edge, half], [-half, edge], [-half, -edge],
+    ].map(([x, y]) => ({ x, y })));
+    const body = new ExtrudeGeometry(outline, { depth: 47, bevelEnabled: false }).rotateX(-Math.PI / 2);
+    function cylinder(radius, length, y) {
+        const indexed = new CylinderGeometry(radius, radius, length, 24);
+        const mesh = indexed.toNonIndexed().translate(0, y, 0);
+        indexed.dispose();
+        return mesh;
+    }
+    const pieces = [
+        body,
+        cylinder(2.5, 35, -17.5),
+        cylinder(9.5, 2, -22.1),
+        cylinder(6.4, 9, -16.6),
+        cylinder(9.5, 2, -11.1),
+    ];
+    const geometry = mergeGeometries(pieces, true);
+    for (const piece of pieces) piece.dispose();
+    return geometry;
+}
+
+export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plateGeometry) {
     const { uprightLength, towerPitch } = frameLayout;
     cornerGeometry?.computeBoundingBox();
     const frame = new Group();
@@ -54,26 +89,36 @@ export function buildFrame(cornerGeometry, footGeometry) {
         { id: 'uprights', label: '3030 uprights' },
         { id: 'lower-ring', label: 'Lower 2040 ring' },
         { id: 'upper-ring', label: 'Upper 2040 ring' },
-        ...(cornerGeometry ? [{ id: 'corners', label: 'Motor corners' }] : []),
+        ...(cornerGeometry ? [{ id: 'corners', label: 'Motor corners' }, { id: 'motors', label: 'Motors and pulleys' }] : []),
     ].map(spec => {
         const object = new Group();
         object.name = spec.id;
         frame.add(object);
         return { ...spec, object };
     });
-    const [uprights, lower, upper, corners] = groups;
-    const cornerRings = cornerGeometry ? [new Group(), new Group()] : [];
-    if (corners) corners.object.add(...cornerRings);
-    const cornerMaterial = cornerGeometry && new MeshStandardMaterial({ color: 0xcc5239, roughness: 0.66 });
+    const [uprights, lower, upper, corners, motors] = groups;
+    const cornerRings = corners ? [new Group(), new Group()] : [];
+    const motorRings = motors ? [new Group(), new Group()] : [];
+    corners?.object.add(...cornerRings);
+    motors?.object.add(...motorRings);
+    const motorGeometry = motors && motorWithPulley();
+    const motorMaterial = motors && new MeshStandardMaterial({ color: 0x303540, metalness: 0.35, roughness: 0.55 });
+    const shaftMaterial = motors && new MeshStandardMaterial({ color: 0x9ca5ae, metalness: 0.55, roughness: 0.42 });
+    const accentMaterial = new MeshStandardMaterial({ color: 0xcc5239, roughness: 0.66 });
     const lowerAssembly = new Group();
     lowerAssembly.name = 'lower';
-    const footMaterial = footGeometry && new MeshStandardMaterial({ color: 0x4c454e, roughness: 0.8 });
+    const upperAssembly = new Group();
+    upperAssembly.name = 'upper';
+    const trimMaterial = new MeshStandardMaterial({ color: 0x4c454e, roughness: 0.8 });
     const feet = [];
+    const upperCorners = [];
+    const limitMounts = [];
     // The STL's M5 bore is centered at (73.665, 40.216); its beam seating ledge is at Z = 66.019.
     const footSeat = 66.019;
     footGeometry?.computeBoundingBox();
     const footMount = beamInset - beamHeight / 2;
-    const floor = footGeometry ? footMount - footSeat + footGeometry.boundingBox.min.z : 0;
+    const skirtBottom = footMount - footSeat + (footGeometry?.boundingBox.min.z ?? 0.019);
+    const floor = footGeometry || plateGeometry ? skirtBottom : 0;
     const material = new MeshStandardMaterial({ color: 0x747b89, metalness: 0.28, roughness: 0.48 });
     const post = profileGeometry(30, 30, uprightLength, [[0], [0], [0], [0]], 8);
     const beam = profileGeometry(beamWidth, beamHeight, beamLength, [[-10, 10], [0], [-10, 10], [0]], 6);
@@ -91,18 +136,36 @@ export function buildFrame(cornerGeometry, footGeometry) {
         const radialYaw = Math.atan2(tower.x, tower.z);
         upright.rotation.set(-Math.PI / 2, radialYaw, 0);
         uprights.object.add(upright);
-        if (footGeometry) {
-            const foot = new Mesh(footGeometry, footMaterial);
-            foot.name = `Lower skirt foot ${i + 1}`;
-            foot.rotation.set(-Math.PI / 2, radialYaw, Math.PI, 'YXZ');
-            foot.position.copy(tower).setY(footMount);
-            foot.position.sub(new Vector3(73.665, 40.216, footSeat).applyQuaternion(foot.quaternion));
-            lowerAssembly.add(foot);
-            feet.push(foot);
+        for (const [assembly, geometry, parts, label, mount] of [
+            [lowerAssembly, footGeometry, feet, 'Lower skirt foot', footMount],
+            [upperAssembly, trimGeometry.upperCorner, upperCorners, 'Upper skirt corner', uprightLength - footMount],
+        ]) {
+            if (!geometry) continue;
+            const skirt = new Mesh(geometry, trimMaterial);
+            skirt.name = `${label} ${i + 1}`;
+            skirt.rotation.set(-Math.PI / 2, radialYaw, Math.PI, 'YXZ');
+            if (assembly === upperAssembly) skirt.rotateY(Math.PI);
+            skirt.position.copy(tower).setY(mount);
+            skirt.position.sub(new Vector3(73.665, 40.216, footSeat).applyQuaternion(skirt.quaternion));
+            assembly.add(skirt);
+            parts.push(skirt);
+        }
+
+        if (trimGeometry.limitMount) {
+            const mount = new Mesh(trimGeometry.limitMount, trimMaterial);
+            mount.name = `Limit switch mount ${i + 1}`;
+            mount.rotation.set(Math.PI, radialYaw, 0, 'YXZ');
+            // Match the STL's inward edge (local Z = 53.5) to the top plate's 160 mm apothem.
+            mount.position.copy(tower).setY(uprightLength - beamInset - beamHeight / 2);
+            mount.translateZ(radius - 160 - 53.5);
+            mount.translateX(-(154.874 + 26.991) / 2);
+            mount.translateY(-6);
+            upperAssembly.add(mount);
+            limitMounts.push(mount);
         }
 
         for (const [level, ring] of cornerRings.entries()) {
-            const corner = new Mesh(cornerGeometry, cornerMaterial);
+            const corner = new Mesh(cornerGeometry, accentMaterial);
             corner.name = `Tower ${i + 1} ${level === 0 ? 'lower' : 'upper'} motor corner`;
             const printBottom = cornerGeometry.boundingBox.min.z;
             corner.position.set(tower.x, level === 0 ? -printBottom : uprightLength + printBottom, tower.z);
@@ -111,6 +174,13 @@ export function buildFrame(cornerGeometry, footGeometry) {
             if (level === 1) corner.rotateY(Math.PI); // Flip top/bottom without turning the motor outward.
             corner.translateY(socketOffset);
             ring.add(corner);
+
+            const motor = new Mesh(motorGeometry, [motorMaterial, shaftMaterial, shaftMaterial, shaftMaterial, shaftMaterial]);
+            motor.name = `Tower ${i + 1} ${level === 0 ? 'lower' : 'upper'} NEMA 17 and pulley`;
+            const axisZ = printBottom + motorWidth / 2;
+            motor.position.copy(corner.localToWorld(new Vector3(0, motorFace, axisZ)));
+            motor.quaternion.copy(corner.quaternion);
+            motorRings[level].add(motor);
         }
 
         const next = towers[(i + 1) % towers.length];
@@ -129,13 +199,59 @@ export function buildFrame(cornerGeometry, footGeometry) {
         group.parts = [];
         group.object.traverse(object => { if (object.isMesh) group.parts.push(object); });
     }
-    const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1]];
-    for (const [level, ring] of cornerRings.entries()) offsets.push([ring, level === 0 ? -1 : 1]);
+    const trim = addSkirtTrim([
+        { assembly: lowerAssembly, beams: lower.parts },
+        { assembly: upperAssembly, beams: upper.parts },
+    ], trimGeometry, trimMaterial, beamHeight);
+    const plateMaterial = (plateGeometry || trimGeometry.topPlate) && new MeshStandardMaterial({ color: 0x4c5562, metalness: 0.35, roughness: 0.7 });
+    const plate = plateGeometry && new Mesh(plateGeometry, plateMaterial);
+    if (plate) {
+        plate.name = 'Bottom electronics fixing plate';
+        // Keep the long DXF edge at the screen, but flip the plate over to match the hole pattern.
+        plate.rotation.set(-Math.PI / 2, lower.parts[0].rotation.y + Math.PI / 2, 0, 'YXZ');
+        plate.rotateY(Math.PI);
+        plateGeometry.computeBoundingBox();
+        plate.position.y = skirtBottom + 4 + plateGeometry.boundingBox.min.z;
+        lowerAssembly.add(plate);
+    }
+    const topPlate = trimGeometry.topPlate && new Mesh(trimGeometry.topPlate, plateMaterial);
+    const baseConnector = topPlate && trimGeometry.baseConnector && new Mesh(trimGeometry.baseConnector, trimMaterial);
+    if (topPlate) {
+        topPlate.name = 'Top electronics fixing plate';
+        // Turn one rail side counterclockwise as seen from above (every other hex edge has rail holes).
+        topPlate.rotation.set(-Math.PI / 2, upper.parts[0].rotation.y + Math.PI / 2 + 2 * Math.PI / 3, 0, 'YXZ');
+        topPlate.geometry.computeBoundingBox();
+        topPlate.position.y = upper.parts[0].position.y - beamHeight / 2 - topPlate.geometry.boundingBox.max.z;
+        upperAssembly.add(topPlate);
+    }
+    if (baseConnector) {
+        baseConnector.name = 'Base plate connector';
+        // The three holes repeat every 120°. Use the pose that points local +Y (the raised clip) to the rear.
+        baseConnector.rotation.set(-Math.PI / 2, upper.parts[0].rotation.y + Math.PI / 2, 0, 'YXZ');
+        baseConnector.position.copy(topPlate.localToWorld(new Vector3(0, 0, topPlate.geometry.boundingBox.max.z)));
+        baseConnector.translateX(-40);
+        baseConnector.translateY(-40);
+        upperAssembly.add(baseConnector);
+    }
+    const electronics = plate && addLowerElectronics(plate, lowerAssembly);
+    const frontBeam = upper.parts[0];
+    const lidBase = frontBeam.position.y + beamHeight / 2 + 66 - 4; // Flush with the upper skirts.
+    const flange = buildFlanges(uprights.parts, trimGeometry, trimMaterial, accentMaterial, cornerHeight);
+    const finishing = buildFinishing(trimGeometry, trimMaterial, frontBeam, topPlate, lidBase);
+    const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1], [upperAssembly, 1], [finishing, 1]];
+    for (const rings of [cornerRings, motorRings]) {
+        for (const [level, ring] of rings.entries()) offsets.push([ring, level === 0 ? -1 : 1]);
+    }
     return {
         frame,
         groups,
         lowerAssembly,
+        upperAssembly,
+        finishing,
+        flange,
         feet,
+        lowerParts: [...feet, ...trim.parts.lower, ...(plate ? [plate, ...electronics.parts] : [])],
+        upperParts: [...upperCorners, ...trim.parts.upper, ...limitMounts, ...(topPlate ? [topPlate] : []), ...(baseConnector ? [baseConnector] : [])],
         floor,
         separateRings: distance => { for (const [object, sign] of offsets) object.position.y = sign * distance; },
         dispose: () => {
@@ -143,9 +259,16 @@ export function buildFrame(cornerGeometry, footGeometry) {
             beam.dispose();
             material.dispose();
             cornerGeometry?.dispose();
-            cornerMaterial?.dispose();
+            accentMaterial.dispose();
+            motorGeometry?.dispose();
+            motorMaterial?.dispose();
+            shaftMaterial?.dispose();
             footGeometry?.dispose();
-            footMaterial?.dispose();
+            trim.dispose();
+            trimMaterial.dispose();
+            plateGeometry?.dispose();
+            plateMaterial?.dispose();
+            electronics?.dispose();
         },
     };
 }
