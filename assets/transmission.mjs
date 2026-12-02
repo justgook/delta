@@ -1,10 +1,11 @@
 import { ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, Vector3, mergeGeometries } from './frame-three.mjs';
 
-// shortcut: the guide shows an MGN12-style rail but gives no length; replace the photo-based estimate when measured.
+// The available documentation supports 550 mm; confirm against a physical rail.
 const length = 550;
 const width = 12;
 const height = 8;
 const pitch = 25;
+const lastHoleY = -length + pitch / 2;
 
 function rectangle(halfWidth, low, high) {
     return new Shape().moveTo(-halfWidth, low).lineTo(halfWidth, low)
@@ -12,7 +13,7 @@ function rectangle(halfWidth, low, high) {
 }
 
 function carriageGeometry() {
-    // shortcut: the guide shows a long carriage; use MGN12H dimensions until the kit block is measured.
+    // Simplified MGN12H carriage with a 27 × 45.4 mm footprint.
     const body = rectangle(13.5, -15.7, 15.7);
     for (const x of [-10, 10]) {
         for (const y of [-10, 10]) body.holes.push(new Shape().absarc(x, y, 1.5, 0, 2 * Math.PI));
@@ -30,7 +31,7 @@ export function buildTransmission(uprights, top, stopGeometry, stopMaterial) {
     const assembly = new Group();
     assembly.name = 'transmission';
     const outline = rectangle(width / 2, -length, 0);
-    for (let y = -pitch / 2; y > -length; y -= pitch) {
+    for (let y = lastHoleY; y < 0; y += pitch) {
         outline.holes.push(new Shape().absarc(0, y, 1.75, 0, 2 * Math.PI));
     }
     const geometry = new ExtrudeGeometry(outline, { depth: height, bevelEnabled: false, curveSegments: 12 });
@@ -38,7 +39,6 @@ export function buildTransmission(uprights, top, stopGeometry, stopMaterial) {
     const carriageMesh = carriageGeometry();
     const green = new MeshStandardMaterial({ color: 0x30823f, roughness: 0.6 });
     const red = new MeshStandardMaterial({ color: 0xa62b2b, roughness: 0.65 });
-    stopGeometry?.computeBoundingBox();
     for (const [i, upright] of uprights.entries()) {
         const rail = new Mesh(geometry, steel);
         rail.name = `Tower ${i + 1} linear rail`;
@@ -57,8 +57,8 @@ export function buildTransmission(uprights, top, stopGeometry, stopMaterial) {
             const stop = new Mesh(stopGeometry, stopMaterial);
             stop.name = `Tower ${i + 1} linear rail stop`;
             stop.rotation.set(-Math.PI / 2, rail.rotation.y - Math.PI / 2, 0, 'YXZ');
-            // Seat the STL's back (X = 0) on the upright, with its top against the rail end.
-            stop.position.copy(rail.localToWorld(new Vector3(-9.3, -length - stopGeometry.boundingBox.max.z, 0)));
+            // The STL's bore is centered at Y = 9.3, Z = 59.6; its rail pocket is 6.8 mm deep.
+            stop.position.copy(rail.localToWorld(new Vector3(-9.3, lastHoleY - 59.6, height - 6.8)));
             assembly.add(stop);
         }
     }

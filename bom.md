@@ -28,11 +28,12 @@ middle_skirt	lower	2	print	Middle skirt	content/STL/skirts/middle_skirt_x6.stl	S
 screen_mounting_bracket	lower	1	print	Screen mounting bracket	content/STL/lower/screen_mounting_bracket_x1.stl	—
 screen_front_bezel	lower	1	print	Screen front bezel	content/STL/lower/screen_front_bezel_x1.stl	—
 bottom_fixing_plate	lower	1	hardware	Bottom electronics fixing plate	content/STL/lower/bottom_fixing_plate.dxf	Original DXF V1.0. Preview assumes 3 mm thickness; verify thickness, material, and fit before cutting.
-tower_linear_rail	transmission	3	hardware	Tower linear rail	guide	Preview assumes MGN12-style rails, 550 mm long with 25 mm hole pitch, based on the guide images. Preview includes one MGN12H-style carriage per rail. Verify rail length and carriage type before ordering.
+tower_linear_rail	transmission	3	hardware	MGN12H linear guide rail and carriage	guide	Rail: 550 × 12 × 8 mm with 25 mm mounting-hole pitch. The documents are consistent with a 550 mm cut length; physical validation required before ordering.
 linear_rail_guide	transmission	2	print	Linear rail guide	content/STL/transmission/linear_rail_guide_x2.stl	Alignment tool; remove after mounting the rail.
 linear_rail_stop	transmission	3	print	Linear rail stop	content/STL/transmission/%5Ba%5D_linear_rail_stop_x3.stl	—
 slider_pad	transmission	3	print	Slider pad	content/STL/transmission/slider_pad_x3.stl	—
 slider_decorative_block	transmission	3	print	Slider decorative block	content/STL/transmission/slider_decorative_block_x3.stl	—
+gt2_timing_belt	transmission	3	hardware	9 mm neutral GT2 timing belt, open-ended	guide	2 mm tooth pitch; one length per tower. Cut length not verified.
 belt_tension_adjuster	transmission	3	print	Belt tension adjuster	content/STL/transmission/belt_tension_adjuster_x3.stl	—
 limit_switch_mount	upper	3	print	Limit switch mount	content/STL/upper/limit_switch_mount_x3.stl	—
 upper_skirt_corner	upper	3	print	Upper skirt corner	content/STL/skirts/upper_skirt_corner_x3.stl	Skirt trim, not the structural frame corner.

@@ -441,7 +441,7 @@ test('one vertical linear rail seats on each inward upright face', () => {
     }
 });
 
-test('each printed rail stop sits below its rail with the screw on the upright slot', () => {
+test('each printed rail stop shares the last mounting hole of its rail', () => {
     const file = readFileSync(new URL('../STL/transmission/%5Ba%5D_linear_rail_stop_x3.stl', import.meta.url));
     const railStop = new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
     const { transmission, dispose } = buildFrame(undefined, undefined, { railStop });
@@ -451,10 +451,10 @@ test('each printed rail stop sits below its rail with the screw on the upright s
             const rail = transmission.children[i];
             const stop = transmission.children[i + 2];
             assert.equal(stop.geometry, railStop);
-            const top = rail.worldToLocal(stop.localToWorld(new Vector3(0, 9.3, railStop.boundingBox.max.z)));
-            assert.ok(top.distanceTo(new Vector3(0, -550, 0)) < 1e-8);
+            const seat = rail.worldToLocal(stop.localToWorld(new Vector3(6.8, 9.3, 59.6)));
             const bore = rail.worldToLocal(stop.localToWorld(new Vector3(12.8, 9.3, 59.6)));
-            assert.ok(Math.abs(bore.x) < 1e-8 && bore.y < top.y && Math.abs(bore.z - 12.8) < 1e-8);
+            assert.ok(seat.distanceTo(new Vector3(0, -537.5, 8)) < 1e-8);
+            assert.ok(bore.distanceTo(new Vector3(0, -537.5, 14)) < 1e-8);
         }
     } finally {
         dispose();
