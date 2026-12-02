@@ -152,9 +152,6 @@ function renderPreview() {
                 <p data-count role="status"></p>
                 <table class="delta-preview-parts" data-parts aria-label="Modeled assembly parts">
                     <thead><tr><th scope="col">Assembly / part</th><th scope="col">Visible</th></tr></thead>
-                    <tbody><tr data-assembly="frame">
-                        <th scope="row">Frame Assembly</th><td data-frame-toggle></td>
-                    </tr></tbody>
                 </table>
             </fieldset>
             <a href="content/reference/venture-delta/files/frame/26.webp">View the original Venture Delta frame image</a>`,

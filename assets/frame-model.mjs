@@ -45,7 +45,7 @@ function profileGeometry(width, height, length, faceSlots, slotWidth) {
     return new ExtrudeGeometry(shape, { depth: length, bevelEnabled: false }).translate(0, 0, -length / 2);
 }
 
-export function buildFrame(cornerGeometry) {
+export function buildFrame(cornerGeometry, footGeometry) {
     const { uprightLength, towerPitch } = frameLayout;
     cornerGeometry?.computeBoundingBox();
     const frame = new Group();
@@ -65,9 +65,18 @@ export function buildFrame(cornerGeometry) {
     const cornerRings = cornerGeometry ? [new Group(), new Group()] : [];
     if (corners) corners.object.add(...cornerRings);
     const cornerMaterial = cornerGeometry && new MeshStandardMaterial({ color: 0xcc5239, roughness: 0.66 });
+    const lowerAssembly = new Group();
+    lowerAssembly.name = 'lower';
+    const footMaterial = footGeometry && new MeshStandardMaterial({ color: 0x4c454e, roughness: 0.8 });
+    const feet = [];
+    // The STL's M5 bore is centered at (73.665, 40.216); its beam seating ledge is at Z = 66.019.
+    const footSeat = 66.019;
+    footGeometry?.computeBoundingBox();
+    const footMount = beamInset - beamHeight / 2;
+    const floor = footGeometry ? footMount - footSeat + footGeometry.boundingBox.min.z : 0;
     const material = new MeshStandardMaterial({ color: 0x747b89, metalness: 0.28, roughness: 0.48 });
     const post = profileGeometry(30, 30, uprightLength, [[0], [0], [0], [0]], 8);
-    const beam = profileGeometry(beamWidth, beamHeight, beamLength, [[-10, 10], [0], [], [0]], 6);
+    const beam = profileGeometry(beamWidth, beamHeight, beamLength, [[-10, 10], [0], [-10, 10], [0]], 6);
     const radius = towerPitch / Math.sqrt(3);
     const towers = [0, 1, 2].map(i => {
         const angle = Math.PI / 2 + i * 2 * Math.PI / 3;
@@ -82,6 +91,15 @@ export function buildFrame(cornerGeometry) {
         const radialYaw = Math.atan2(tower.x, tower.z);
         upright.rotation.set(-Math.PI / 2, radialYaw, 0);
         uprights.object.add(upright);
+        if (footGeometry) {
+            const foot = new Mesh(footGeometry, footMaterial);
+            foot.name = `Lower skirt foot ${i + 1}`;
+            foot.rotation.set(-Math.PI / 2, radialYaw, Math.PI, 'YXZ');
+            foot.position.copy(tower).setY(footMount);
+            foot.position.sub(new Vector3(73.665, 40.216, footSeat).applyQuaternion(foot.quaternion));
+            lowerAssembly.add(foot);
+            feet.push(foot);
+        }
 
         for (const [level, ring] of cornerRings.entries()) {
             const corner = new Mesh(cornerGeometry, cornerMaterial);
@@ -111,11 +129,14 @@ export function buildFrame(cornerGeometry) {
         group.parts = [];
         group.object.traverse(object => { if (object.isMesh) group.parts.push(object); });
     }
-    const offsets = [[lower.object, -1], [upper.object, 1]];
+    const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1]];
     for (const [level, ring] of cornerRings.entries()) offsets.push([ring, level === 0 ? -1 : 1]);
     return {
         frame,
         groups,
+        lowerAssembly,
+        feet,
+        floor,
         separateRings: distance => { for (const [object, sign] of offsets) object.position.y = sign * distance; },
         dispose: () => {
             post.dispose();
@@ -123,6 +144,8 @@ export function buildFrame(cornerGeometry) {
             material.dispose();
             cornerGeometry?.dispose();
             cornerMaterial?.dispose();
+            footGeometry?.dispose();
+            footMaterial?.dispose();
         },
     };
 }

@@ -82,6 +82,31 @@ test('upper motor corners are flipped and both sets align with the uprights and 
     }
 });
 
+test('three upright skirt feet sit beneath the lower beams and follow the lower ring', () => {
+    const file = readFileSync(new URL('../STL/skirts/lower_skirt_foot_x3.stl', import.meta.url));
+    const geometry = new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    const { groups, lowerAssembly, feet, floor, separateRings, dispose } = buildFrame(undefined, geometry);
+    try {
+        assert.equal(lowerAssembly.name, 'lower');
+        assert.equal(feet.length, 3);
+        for (const [i, foot] of feet.entries()) {
+            const tower = groups[0].parts[i].position;
+            const beamBottom = verticalRange(groups[1].parts[i])[0];
+            const seat = foot.localToWorld(tower.clone().set(73.665, 40.216, 66.019));
+            assert.ok(seat.distanceTo(tower.clone().setY(beamBottom)) < 1e-8);
+            const [bottom, top] = verticalRange(foot);
+            assert.ok(Math.abs(bottom - floor) < 1e-8);
+            assert.ok(Math.abs(top - 40) < 1e-3);
+            const outward = foot.localToWorld(tower.clone().set(73.665, 85, 66.019)).sub(seat);
+            assert.ok(outward.dot(tower) > 0);
+        }
+        separateRings(60);
+        assert.equal(lowerAssembly.position.y, groups[1].object.position.y);
+    } finally {
+        dispose();
+    }
+});
+
 test('picking selects the nearest visible part and ignores hidden meshes', () => {
     const { frame, groups, dispose } = buildFrame();
     try {
