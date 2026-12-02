@@ -9,12 +9,26 @@
     --prose-text: #ddd4d7;
     --muted: #aea4aa;
     --faint: #9b9098;
-    --accent: #ff5638;
-    --accent-ink: #200b05;
+    --accent: #ED1C24;
+    --accent-ink: #000;
+    --accent-text: #ff5960;
     --secondary: #ff936c;
     --danger: #ff8d68;
     --content-width: 800px;
 }
+
+/* The brand red needs a lighter shade for small text on dark surfaces. */
+.brand:hover,
+.tree a.active,
+.tree > ul > li.category > a.active,
+.tree > ul > li.category > ul a.active,
+.eyebrow,
+.status-accepted,
+.prose .code-line.is-highlighted::before,
+.diagram-expand:is(:hover, :focus-visible),
+.outline a.active { color: var(--accent-text); }
+.tree strong, .tree strong a { color: var(--accent-text) !important; }
+.prose .marker-accepted { --marker-color: var(--accent-text); }
 
 .delta-bom fieldset,
 .delta-preview-tools {
