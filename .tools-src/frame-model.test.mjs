@@ -358,6 +358,16 @@ test('the 309 mm bed stacks on the three 10 mm balls centered on the inner rail 
         assert.equal(verticalRange(plate)[1], verticalRange(sheet)[0]);
         const camera = new OrthographicCamera(-4, 4, 4, -4, 1, 200);
         camera.up.set(0, 0, -1);
+        const front = groups[1].parts[0];
+        const fromTab = (across, outward) =>
+            new Vector3(outward, 0, across).applyAxisAngle(new Vector3(0, 1, 0), front.rotation.y);
+        for (const [across, outward, expected] of [[0, 165, sheet], [-59, 163, null], [59, 163, null], [0, 170, null]]) {
+            const point = fromTab(across, outward);
+            camera.position.copy(point).setY(100);
+            camera.lookAt(point);
+            camera.updateMatrixWorld();
+            assert.equal(pickVisiblePart([sheet], camera, { x: 0, y: 0 }), expected);
+        }
         for (const [i, rail] of groups[1].parts.entries()) {
             const [mount, ball] = heatedBed.children.slice(i * 2, i * 2 + 2);
             for (const x of [4, 102]) {
@@ -374,7 +384,7 @@ test('the 309 mm bed stacks on the three 10 mm balls centered on the inner rail 
             camera.updateMatrixWorld();
             assert.equal(pickVisiblePart([plate], camera, { x: 0.35, y: 0 }), null, '1.4 mm off center is open');
             assert.equal(pickVisiblePart([plate], camera, { x: 0.4, y: 0 }), plate, '1.6 mm off center hits the plate');
-            assert.equal(pickVisiblePart([sheet], camera, { x: 0, y: 0 }), sheet, 'the PEI sheet stays intact');
+            assert.equal(pickVisiblePart([sheet], camera, { x: 0, y: 0 }), sheet, 'the PEI sheet does not copy the plate holes');
         }
         separateRings(35);
         assert.equal(heatedBed.position.y, groups[1].object.position.y);

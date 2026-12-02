@@ -63,7 +63,7 @@ threaded_steel_ball_m4	heated-bed	3	hardware	M4 threaded steel ball	guide	Origin
 heated_bed_baffle	heated-bed	2	print	Heated bed baffle	content/STL/heated-bed/heated_bed_baffle_x2.stl	—
 rear_heated_bed_baffle	heated-bed	1	print	Rear heated bed baffle	content/STL/heated-bed/rear_heated_bed_baffle_x1.stl	—
 heated_bed_plate	heated-bed	1	hardware	Aluminum bed plate, Ø309 × 6 mm	content/STL/heated-bed/heated_bed_plate.dxf	Three Ø3 mm through-holes on a Ø299.51 mm bolt circle. 6 mm thickness per shop listing. Drawing based on the preview; verify hot clearance and hole fit before cutting.
-pei_build_sheet	heated-bed	1	hardware	PEI-coated print sheet	guide	Preview uses a 309 mm round placeholder; verify the sheet dimensions.
+pei_build_sheet	heated-bed	1	hardware	PEI-coated print sheet	guide	Preview uses a Ø309 mm round body with a pull tab and two small holes, based on a V400 reference photo. Verify the tab, holes, and thickness.
 profile_cable_clip_2020	line-connection	As needed	print	2020 profile cable clip	content/STL/line-connection/profile_cable_clip_2020.stl	Qty and length depend on cable routing.
 profile_cable_clip_3030	line-connection	As needed	print	3030 profile cable clip	content/STL/line-connection/profile_cable_clip_3030.stl	Qty and length depend on cable routing.
 usb_c_clip	line-connection	As needed	print	USB-C clip	content/STL/line-connection/usb_c_clip.stl	No fixed quantity given.

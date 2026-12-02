@@ -1,4 +1,4 @@
-import { CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshStandardMaterial, Shape, Vector3 } from './frame-three.mjs';
+import { ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshStandardMaterial, Shape, Vector3 } from './frame-three.mjs';
 
 // Estimated diameter; the guide specifies the M4 screw but not the ball size.
 const ballDiameter = 10;
@@ -18,6 +18,20 @@ function bedPlateGeometry(centers) {
     return new ExtrudeGeometry(outline, { depth: plateThickness, bevelEnabled: false, curveSegments: 64 })
         .rotateX(-Math.PI / 2).translate(0, -plateThickness / 2, 0);
 }
+function peiSheetGeometry(thickness, frontBeam) {
+    const radius = bedPlateDimensions.diameter / 2;
+    // shortcut: tab and hole dimensions are estimated from the V400 photo; replace with measurements if available.
+    const shoulderAngle = Math.asin(90 / radius);
+    const outline = new Shape().absarc(0, 0, radius,
+        Math.PI / 2 + shoulderAngle, 5 * Math.PI / 2 - shoulderAngle);
+    outline.lineTo(63, 168).lineTo(-63, 168).closePath();
+    for (const x of [-59, 59]) {
+        outline.holes.push(new Shape().absarc(x, 163, 1.5, 0, 2 * Math.PI));
+    }
+    return new ExtrudeGeometry(outline, { depth: thickness, bevelEnabled: false, curveSegments: 64 })
+        .rotateX(-Math.PI / 2).rotateY(frontBeam.rotation.y - Math.PI / 2).translate(0, -thickness / 2, 0);
+}
+
 function ballGeometry() {
     const radius = ballDiameter / 2;
     const flat = radius * Math.sin(Math.PI / 3);
@@ -59,9 +73,10 @@ export function buildHeatedBed(beams, geometry, mountMaterial, beamHeight, beamW
         ball.computeBoundingBox();
         let bedHeight = centers[0].y + beamHeight / 2 + ballSeat + ball.boundingBox.max.y;
         const { diameter: bedDiameter, thickness: plateThickness } = bedPlateDimensions;
+        const sheetThickness = 0.5;
         for (const [name, mesh, thickness, color, metalness] of [
             [`Aluminum bed plate (${bedDiameter} × ${plateThickness} mm)`, bedPlateGeometry(centers), plateThickness, 0xc4c9cf, 0.55],
-            ['PEI-coated print sheet (preview model)', new CylinderGeometry(bedDiameter / 2, bedDiameter / 2, 0.5, 128), 0.5, 0xba9756, 0.3],
+            ['PEI-coated print sheet (preview model)', peiSheetGeometry(sheetThickness, beams[0]), sheetThickness, 0xba9756, 0.3],
         ]) {
             const disc = new Mesh(mesh, new MeshStandardMaterial({ color, metalness, roughness: 0.45 }));
             disc.name = name;
