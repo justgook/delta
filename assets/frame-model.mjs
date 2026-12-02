@@ -76,7 +76,7 @@ export function buildFrame(cornerGeometry) {
 
     for (const [i, tower] of towers.entries()) {
         const upright = new Mesh(post, material);
-        upright.name = `Tower ${i + 1}`;
+        upright.name = `3030 upright ${i + 1}`;
         upright.position.set(tower.x, uprightLength / 2, tower.z);
         upright.rotation.order = 'YXZ';
         const radialYaw = Math.atan2(tower.x, tower.z);
@@ -101,15 +101,15 @@ export function buildFrame(cornerGeometry) {
         const direction = next.clone().sub(tower);
         for (const [ring, height] of [[lower, beamInset], [upper, uprightLength - beamInset]]) {
             const crossbeam = new Mesh(beam, material);
-            crossbeam.name = `Crossbeam ${i + 1}`;
+            crossbeam.name = `${ring === lower ? 'Lower' : 'Upper'} 2040 crossbeam ${i + 1}`;
             crossbeam.position.set(center.x, height, center.z);
             crossbeam.rotation.y = Math.atan2(direction.x, direction.z);
             ring.object.add(crossbeam);
         }
     }
     for (const group of groups) {
-        group.count = 0;
-        group.object.traverse(object => { if (object.isMesh) group.count += 1; });
+        group.parts = [];
+        group.object.traverse(object => { if (object.isMesh) group.parts.push(object); });
     }
     const offsets = [[lower.object, -1], [upper.object, 1]];
     for (const [level, ring] of cornerRings.entries()) offsets.push([ring, level === 0 ? -1 : 1]);

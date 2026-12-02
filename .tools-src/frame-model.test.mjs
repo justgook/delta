@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildFrame, frameLayout } from '../assets/frame-model.mjs';
-import { STLLoader } from '../assets/frame-three.mjs';
+import { pickVisiblePart } from '../assets/frame-preview.mjs';
+import { OrthographicCamera, STLLoader } from '../assets/frame-three.mjs';
 
 function size(geometry) {
     geometry.computeBoundingBox();
@@ -48,7 +49,8 @@ test('upper motor corners are flipped and both sets align with the uprights and 
     try {
         assert.equal(size(geometry)[2], 40);
         const [uprights, lower, upper, corners] = groups;
-        assert.equal(corners.count, 6);
+        assert.equal(corners.parts.length, 6);
+        assert.equal(new Set(groups.flatMap(group => group.parts.map(part => part.name))).size, 15);
         for (const [level, ring] of corners.object.children.entries()) {
             for (const [i, corner] of ring.children.entries()) {
                 const tower = uprights.object.children[i].position;
@@ -75,6 +77,29 @@ test('upper motor corners are flipped and both sets align with the uprights and 
         assert.equal(lower.object.position.y, -60);
         assert.equal(upper.object.position.y, 60);
         assert.deepEqual(corners.object.children.map(ring => ring.position.y), [-60, 60]);
+    } finally {
+        dispose();
+    }
+});
+
+test('picking selects the nearest visible part and ignores hidden meshes', () => {
+    const { frame, groups, dispose } = buildFrame();
+    try {
+        const [, lower, upper] = groups;
+        const parts = groups.flatMap(group => group.parts);
+        const beam = upper.parts[0];
+        const camera = new OrthographicCamera(-1, 1, 1, -1, 1, 1500);
+        camera.position.copy(beam.position).setY(1000);
+        camera.up.set(0, 0, -1);
+        camera.lookAt(beam.position);
+        camera.updateMatrixWorld();
+        frame.updateMatrixWorld();
+        const pointer = { x: 0, y: 0 };
+        assert.equal(pickVisiblePart(parts, camera, pointer), beam);
+        beam.visible = false;
+        assert.equal(pickVisiblePart(parts, camera, pointer), lower.parts[0]);
+        lower.parts[0].visible = false;
+        assert.equal(pickVisiblePart(parts, camera, pointer), null);
     } finally {
         dispose();
     }

@@ -144,13 +144,18 @@ function renderPreview() {
             <p class="delta-preview-status" role="status">Starting 3D preview…</p>
             <fieldset class="delta-preview-tools" data-tools hidden disabled>
                 <legend>Inspect the frame</legend>
-                <div class="delta-preview-layers" data-layers></div>
                 <div class="delta-preview-actions">
                     <label>Separate rings <input data-spread type="range" min="0" max="100" value="0"></label>
                     <button type="button" data-top>Top view</button>
                     <button type="button" data-reset>Reset camera</button>
                 </div>
-                <p data-count aria-live="polite"></p>
+                <p data-count role="status"></p>
+                <table class="delta-preview-parts" data-parts aria-label="Modeled assembly parts">
+                    <thead><tr><th scope="col">Assembly / part</th><th scope="col">Visible</th></tr></thead>
+                    <tbody><tr data-assembly="frame">
+                        <th scope="row">Frame Assembly</th><td data-frame-toggle></td>
+                    </tr></tbody>
+                </table>
             </fieldset>
             <a href="content/reference/venture-delta/files/frame/26.webp">View the original Venture Delta frame image</a>`,
     };

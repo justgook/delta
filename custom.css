@@ -89,15 +89,12 @@
     margin: .7rem 0;
 }
 
-.delta-preview-layers,
 .delta-preview-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: .45rem 1rem;
 }
-
-.delta-preview-actions { margin-top: .8rem; }
 
 .delta-preview-tools label {
     display: inline-flex;
@@ -120,4 +117,41 @@
 }
 
 .delta-preview-tools button:hover { border-color: var(--secondary); }
-.delta-preview p[data-count] { margin: .6rem 0 0; color: var(--muted); }
+.delta-preview-tools :is(button, input):focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+}
+
+.delta-preview p[data-count] { margin: .6rem 0; color: var(--muted); }
+.delta-preview .delta-preview-parts { margin: 0; }
+.delta-preview-parts :is(td, th) { padding: .3rem .6rem; }
+.delta-preview-parts tr > :last-child { width: 1%; text-align: center; }
+.delta-preview-parts [data-assembly] > * { background: var(--surface-raised); color: var(--secondary); }
+.delta-preview-parts [scope="rowgroup"] { padding-inline-start: 1.1rem; }
+.delta-preview-parts .delta-preview-disclosure {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .15rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+    text-align: start;
+}
+.delta-preview-disclosure:hover { text-decoration: underline; }
+.delta-preview-disclosure svg { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; }
+.delta-preview-disclosure[aria-expanded="false"] .folder-open,
+.delta-preview-disclosure[aria-expanded="true"] .folder-closed { display: none; }
+.delta-preview-parts [data-part] th { padding-inline-start: 1.6rem; font-weight: normal; }
+.delta-preview-parts [data-part] button {
+    border-color: transparent;
+    background: transparent;
+    padding: .15rem .35rem;
+    text-align: start;
+}
+.delta-preview-parts [data-selected] > * {
+    background: var(--surface-raised);
+}
+.delta-preview-parts button[aria-pressed="true"] { color: var(--secondary); border-color: var(--secondary); }
+.delta-preview-parts button:disabled { color: var(--faint); cursor: default; }
