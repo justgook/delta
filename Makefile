@@ -71,7 +71,7 @@ FRAME_DEPS := $(FRAME_INSTALL)/node_modules/.installed
 .DELETE_ON_ERROR:
 FRAME_STLS := STL/frame/structural_corner_bracket_x6.stl STL/frame/frame_motor_x6.stl
 
-doc-assets: assets/frame-three.mjs assets/three-LICENSE.txt assets/bottom-fixing-plate.stl assets/top-fixing-plate.stl $(FRAME_STLS)
+doc-assets: assets/frame-three.mjs assets/three-LICENSE.txt assets/bottom-fixing-plate.stl assets/top-fixing-plate.stl STL/heated-bed/heated_bed_plate.dxf $(FRAME_STLS)
 
 $(FRAME_STLS): %_x6.stl: %.scad Makefile
 	$(OPENSCAD) --hardwarnings --export-format binstl -o "$@" "$<"
@@ -81,6 +81,9 @@ assets/bottom-fixing-plate.stl: .tools-src/bottom-fixing-plate.scad STL/lower/bo
 
 assets/top-fixing-plate.stl: .tools-src/top-fixing-plate.scad STL/upper/top_fixing_plate.dxf Makefile
 	$(OPENSCAD) --hardwarnings --export-format binstl -o "$@" "$<"
+
+STL/heated-bed/heated_bed_plate.dxf: .tools-src/generate-heated-bed-dxf.mjs assets/heated-bed.mjs assets/frame-model.mjs assets/frame-three.mjs Makefile
+	node "$<" "$@"
 
 assets/frame-three.mjs: $(FRAME_TOOLS)/frame-three.mjs $(FRAME_MANIFESTS) | $(FRAME_DEPS)
 	@mkdir -p "$(@D)"

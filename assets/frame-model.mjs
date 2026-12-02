@@ -2,6 +2,7 @@ import { CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, S
 
 import { buildFinishing } from './finishing.mjs';
 import { buildFlanges } from './flange.mjs';
+import { buildHeatedBed } from './heated-bed.mjs';
 import { addLowerElectronics } from './lower-electronics.mjs';
 import { addSkirtTrim } from './skirt-trim.mjs';
 
@@ -18,6 +19,7 @@ const wingSetback = 27.923582;
 const wingOutset = 8.165064;
 export const frameLayout = {
     uprightLength: bracketGap + 2 * cornerHeight,
+    beamWidth,
     towerPitch: beamLength + 2 * wingSetback,
 };
 
@@ -238,7 +240,9 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
     const lidBase = frontBeam.position.y + beamHeight / 2 + 66 - 4; // Flush with the upper skirts.
     const flange = buildFlanges(uprights.parts, trimGeometry, trimMaterial, accentMaterial, cornerHeight);
     const finishing = buildFinishing(trimGeometry, trimMaterial, frontBeam, topPlate, lidBase);
-    const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1], [upperAssembly, 1], [finishing, 1]];
+    const heatedBed = buildHeatedBed(lower.parts, trimGeometry, trimMaterial, beamHeight, beamWidth);
+    const offsets = [[lower.object, -1], [upper.object, 1], [lowerAssembly, -1], [upperAssembly, 1],
+        [finishing, 1], [heatedBed.assembly, -1]];
     for (const rings of [cornerRings, motorRings]) {
         for (const [level, ring] of rings.entries()) offsets.push([ring, level === 0 ? -1 : 1]);
     }
@@ -249,6 +253,7 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
         upperAssembly,
         finishing,
         flange,
+        heatedBed: heatedBed.assembly,
         feet,
         lowerParts: [...feet, ...trim.parts.lower, ...(plate ? [plate, ...electronics.parts] : [])],
         upperParts: [...upperCorners, ...trim.parts.upper, ...limitMounts, ...(topPlate ? [topPlate] : []), ...(baseConnector ? [baseConnector] : [])],
@@ -265,6 +270,7 @@ export function buildFrame(cornerGeometry, footGeometry, trimGeometry = {}, plat
             shaftMaterial?.dispose();
             footGeometry?.dispose();
             trim.dispose();
+            heatedBed.dispose();
             trimMaterial.dispose();
             plateGeometry?.dispose();
             plateMaterial?.dispose();

@@ -31,6 +31,9 @@ export async function mountFramePreview(element, signal) {
         foot: 'skirts/lower_skirt_foot_x3.stl',
         limitMount: 'upper/limit_switch_mount_x3.stl',
         baseConnector: 'upper/base_plate_connector_x1.stl',
+        bedMount: 'heated-bed/heated_bed_mount_x3.stl',
+        bedBaffle: 'heated-bed/heated_bed_baffle_x2.stl',
+        rearBedBaffle: 'heated-bed/rear_heated_bed_baffle_x1.stl',
         ...skirtTrimFiles,
         ...finishingFiles,
         ...flangeFiles,
@@ -56,6 +59,7 @@ export async function mountFramePreview(element, signal) {
     const otherAssemblies = [
         { assembly: model.lowerAssembly, label: 'Lower Assembly', parts: model.lowerParts },
         { assembly: model.upperAssembly, label: 'Upper Assembly', parts: model.upperParts },
+        { assembly: model.heatedBed, label: 'Heated Bed Assembly', parts: model.heatedBed.children },
         { assembly: model.flange, label: 'Flange Assembly', parts: model.flange.children },
         { assembly: model.finishing, label: 'Final Touches', parts: model.finishing.children },
     ];

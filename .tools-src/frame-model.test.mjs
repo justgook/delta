@@ -347,6 +347,69 @@ test('each upright gets four flanges with matching tapers and a shared center se
     }
 });
 
+test('the 309 mm bed stacks on the three 10 mm balls centered on the inner rail slots', () => {
+    const file = readFileSync(new URL('../STL/heated-bed/heated_bed_mount_x3.stl', import.meta.url));
+    const bedMount = new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    const { groups, heatedBed, separateRings, dispose } = buildFrame(undefined, undefined, { bedMount });
+    try {
+        assert.equal(heatedBed.children.length, 8);
+        const [plate, sheet] = heatedBed.children.slice(-2);
+        assert.deepEqual(size(plate.geometry), [309, 6, 309]);
+        assert.equal(verticalRange(plate)[1], verticalRange(sheet)[0]);
+        const camera = new OrthographicCamera(-4, 4, 4, -4, 1, 200);
+        camera.up.set(0, 0, -1);
+        for (const [i, rail] of groups[1].parts.entries()) {
+            const [mount, ball] = heatedBed.children.slice(i * 2, i * 2 + 2);
+            for (const x of [4, 102]) {
+                const hole = rail.worldToLocal(mount.localToWorld(new Vector3(x, 10, 0)));
+                assert.ok(hole.distanceTo(new Vector3(-10, 10, x - 53)) < 1e-8);
+            }
+            const recessedSeat = mount.localToWorld(new Vector3(53, 10, 5.4));
+            assert.ok(ball.position.distanceTo(recessedSeat) < 1e-8);
+            const [width, , depth] = size(ball.geometry);
+            assert.deepEqual([width, depth], [10, 10]);
+            assert.ok(Math.abs(verticalRange(ball)[1] - verticalRange(plate)[0]) < 1e-8);
+            camera.position.copy(ball.position).setY(100);
+            camera.lookAt(ball.position);
+            camera.updateMatrixWorld();
+            assert.equal(pickVisiblePart([plate], camera, { x: 0.35, y: 0 }), null, '1.4 mm off center is open');
+            assert.equal(pickVisiblePart([plate], camera, { x: 0.4, y: 0 }), plate, '1.6 mm off center hits the plate');
+            assert.equal(pickVisiblePart([sheet], camera, { x: 0, y: 0 }), sheet, 'the PEI sheet stays intact');
+        }
+        separateRings(35);
+        assert.equal(heatedBed.position.y, groups[1].object.position.y);
+    } finally {
+        dispose();
+    }
+});
+
+test('the three bed baffles form a 310 mm opening and fasten across the lower rails', () => {
+    function load(name) {
+        const file = readFileSync(new URL(`../STL/heated-bed/${name}`, import.meta.url));
+        return new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    }
+    const bedBaffle = load('heated_bed_baffle_x2.stl');
+    const rearBedBaffle = load('rear_heated_bed_baffle_x1.stl');
+    const { groups, heatedBed, dispose } = buildFrame(undefined, undefined, { bedBaffle, rearBedBaffle });
+    try {
+        const rails = groups[1].parts;
+        assert.equal(heatedBed.children.length, 3);
+        assert.equal(heatedBed.children[1].geometry, rearBedBaffle);
+        for (const [i, baffle] of heatedBed.children.entries()) {
+            for (const [rail, x, y] of [[rails[i], 106.1872, 180.9776], [rails[(i + 1) % 3], 182.8156, 48.2084]]) {
+                const bolt = rail.worldToLocal(baffle.localToWorld(new Vector3(x, y, 0)));
+                assert.ok(Math.abs(bolt.x + 10) < 0.1 && Math.abs(bolt.y - 10) < 1e-8 && Math.abs(bolt.z) < 200);
+            }
+            for (const [x, y] of [[150.1855, 69.4742], [131.0933, 113.8441], [89.6637, 157.576]]) {
+                const edge = baffle.localToWorld(new Vector3(x, y, 0));
+                assert.ok(Math.abs(Math.hypot(edge.x, edge.z) - 155) < 0.001);
+            }
+        }
+    } finally {
+        dispose();
+    }
+});
+
 test('picking selects the nearest visible part and ignores hidden meshes', () => {
     const { frame, groups, dispose } = buildFrame();
     try {

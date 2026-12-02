@@ -59,8 +59,11 @@ wire_threader_tool	effector	1	print	Wire threader tool	content/STL/effector/wire
 pipe_clip	effector	4	print	Pipe clip	content/STL/effector/pipe_clip_x4.stl	Guide lists four; its note says three or four are sufficient.
 connecting_rod_trim	effector	12	print	Connecting rod trim	content/STL/effector/%5Ba%5D_connecting_rod_trim_x12.stl	Optional; 12 for a full set, or fewer as accents.
 heated_bed_mount	heated-bed	3	print	Heated bed mount	content/STL/heated-bed/heated_bed_mount_x3.stl	—
+threaded_steel_ball_m4	heated-bed	3	hardware	M4 threaded steel ball	guide	Original guide specifies M4. Estimated ball diameter: 10 mm. Verify before ordering.
 heated_bed_baffle	heated-bed	2	print	Heated bed baffle	content/STL/heated-bed/heated_bed_baffle_x2.stl	—
 rear_heated_bed_baffle	heated-bed	1	print	Rear heated bed baffle	content/STL/heated-bed/rear_heated_bed_baffle_x1.stl	—
+heated_bed_plate	heated-bed	1	hardware	Aluminum bed plate, Ø309 × 6 mm	content/STL/heated-bed/heated_bed_plate.dxf	Three Ø3 mm through-holes on a Ø299.51 mm bolt circle. 6 mm thickness per shop listing. Drawing based on the preview; verify hot clearance and hole fit before cutting.
+pei_build_sheet	heated-bed	1	hardware	PEI-coated print sheet	guide	Preview uses a 309 mm round placeholder; verify the sheet dimensions.
 profile_cable_clip_2020	line-connection	As needed	print	2020 profile cable clip	content/STL/line-connection/profile_cable_clip_2020.stl	Qty and length depend on cable routing.
 profile_cable_clip_3030	line-connection	As needed	print	3030 profile cable clip	content/STL/line-connection/profile_cable_clip_3030.stl	Qty and length depend on cable routing.
 usb_c_clip	line-connection	As needed	print	USB-C clip	content/STL/line-connection/usb_c_clip.stl	No fixed quantity given.
