@@ -288,7 +288,7 @@ status: reference
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy7.webp)
 
-3.[Filament holder](content/STL/line-connection/filament_holder_x3.stl) \* 3
+3.[Filament holder](content/STL/line-connection/filament_holder_x1.stl) \* 1
 
 ![image.webp](content/reference/venture-delta/files/line-connection/dy8.webp)
 

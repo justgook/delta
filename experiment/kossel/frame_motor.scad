@@ -39,6 +39,7 @@ bearing_face_recess = 0.2;
 bearing_shaft_relief_diameter = 8; // Radial clearance for the inner ring and shaft tip.
 
 // Frame vertex
+leg_spread = 5; // Total extra width across the two 2040 legs; 0 restores the original.
 roundness = 6;
 
 module extrusion_cutout(h, extra, size, guide_angles = [0, 90, 180, 270], guide_width = 2.5, guide_radius = 0) {
@@ -85,6 +86,25 @@ module shaft_pocket_profile(opening, collar_width, collar_wall, upright_y) {
   }
 }
 
+// Translate each half without scaling it, then fill the gap with the center slice.
+module spread_legs(width) {
+  assert(width >= 0, "Leg spread cannot be negative.");
+  clip_extent = 200; // Larger than the bracket shell in all axes.
+  if (width == 0) {
+    children();
+  } else {
+    for (side = [-1, 1])
+      translate([side * width / 2, 0, 0]) intersection() {
+        children();
+        translate([side * clip_extent / 2, 0, 0])
+          cube([clip_extent, 2 * clip_extent, 2 * clip_extent], center=true);
+      }
+    rotate([0, 90, 0])
+      linear_extrude(height=width, center=true)
+        projection(cut=true) rotate([0, -90, 0]) children();
+  }
+}
+
 module vertex(height) {
   front_screw_diameter = 4.4; // M4 upright screws into T-nuts.
   front_head_diameter = 7.5; // Clearance for a 7 mm socket head.
@@ -108,10 +128,7 @@ module vertex(height) {
   side_beam_preview_length = 200;
   // One row per stacked side beam (10 and 30 mm from the bottom at 40 mm).
   mounting_rows = [side_extrusion / 2 : side_extrusion : height - side_extrusion / 2];
-  union() {
-    // Pads to improve print bed adhesion for slim ends.
-    translate([-37.5, 52.2, -height / 2]) cylinder(r=8, h=0.5);
-    translate([37.5, 52.2, -height / 2]) cylinder(r=8, h=0.5);
+  module original_shell() {
     difference() {
       union() {
         // Hull the front half of the oval into the existing beam shoulders.
@@ -151,7 +168,17 @@ module vertex(height) {
           }
           cylinder(r=roundness, h=1, center=true);
         }
-      // Keep only the left and right guide ribs in the upright opening.
+    }
+  }
+
+  union() {
+    // Pads to improve print bed adhesion for slim ends.
+    for (side = [-1, 1])
+      translate([side * (37.5 + leg_spread / 2), 52.2, -height / 2]) cylinder(r=8, h=0.5);
+    difference() {
+      spread_legs(leg_spread) original_shell();
+      // Keep the 3030 socket and its fasteners centered and at their original size.
+      // Only the left and right guide ribs are used in the opening.
       translate([0, upright_y, 0])
         extrusion_cutout(height + 10, 2 * extra_radius, upright_size,
                          guide_angles=[0, 180], guide_width=7, guide_radius=0.75);
@@ -162,14 +189,16 @@ module vertex(height) {
           rotate([-90, 0, 0]) cylinder(d=front_head_diameter, h=front_head_depth + 1, $fn=48);
       }
 
+      // Beam previews and screw patterns move rigidly with their respective legs.
       for (a = [-1, 1]) {
-        rotate([0, 0, wing_angle * a]) translate([-a * side_mount_face, 0, 0]) {
-          for (z = mounting_rows)
-            %translate([-a * side_extrusion / 2, side_beam_start + side_beam_preview_length / 2, z - height / 2])
-              rotate([90, 0, 0]) extrusion_cutout(side_beam_preview_length, 0, side_extrusion);
-          for (z = mounting_rows, y = side_screw_positions)
-            translate([0, y, z - height / 2]) rotate([0, a * 90, 0]) screw_socket();
-        }
+        translate([-a * leg_spread / 2, 0, 0]) rotate([0, 0, wing_angle * a])
+          translate([-a * side_mount_face, 0, 0]) {
+            for (z = mounting_rows)
+              %translate([-a * side_extrusion / 2, side_beam_start + side_beam_preview_length / 2, z - height / 2])
+                rotate([90, 0, 0]) extrusion_cutout(side_beam_preview_length, 0, side_extrusion);
+            for (z = mounting_rows, y = side_screw_positions)
+              translate([0, y, z - height / 2]) rotate([0, a * 90, 0]) screw_socket();
+          }
       }
     }
   }

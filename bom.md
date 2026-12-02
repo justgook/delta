@@ -65,7 +65,7 @@ intermediate_flange	line-connection	6	print	Intermediate flange	content/STL/line
 fan_bracket	line-connection	1	print	Fan bracket	content/STL/line-connection/fan_bracket_x1.stl	—
 cover_plate_connector	line-connection	1	print	Cover plate connector	content/STL/line-connection/cover_plate_connector_x1.stl	—
 cover_plate	line-connection	3	print	Cover plate	content/STL/line-connection/cover_plate_x3.stl	—
-filament_holder	line-connection	3	print	Filament holder	content/STL/line-connection/filament_holder_x3.stl	—
+filament_holder	line-connection	1	print	Filament holder	content/STL/line-connection/filament_holder_x1.stl	—
 usb_c_clip	line-connection	As needed	print	USB-C clip	content/STL/line-connection/usb_c_clip.stl	No fixed quantity given.
 silencer	line-connection	1	print	Silencer	content/STL/line-connection/silencer_x1.stl	—
 muffler	line-connection	1	print	Muffler	content/STL/line-connection/muffler_x1.stl	—
